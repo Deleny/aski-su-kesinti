@@ -1,6 +1,26 @@
 {
-  "guncelleme": "2026-11-28T16:40:23+03:00",
+  "guncelleme": "2026-11-29T00:24:18+03:00",
   "kesintiler": [
+    {
+      "id": "f74c4221ab0b0bed",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-28T16:05:00",
+      "tamir_tarihi": "2026-11-29T10:00:00",
+      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
+      "etkilenen_yerler": "Dempa sanayi sitesi."
+    }
+  ],
+  "gecmis": [
+    {
+      "id": "22419bff0e55da1c",
+      "ilce": "KAZAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-28T16:15:00",
+      "tamir_tarihi": "2026-11-28T22:00:00",
+      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkürler",
+      "etkilenen_yerler": "Saray mah Keresteciler sanayi sitesi ne baglı cadde ve sokaklar"
+    },
     {
       "id": "e28d781317d5b46c",
       "ilce": "POLATLI",
@@ -10,26 +30,6 @@
       "detay": "Değerli abonelerimiz Şentepe Mahallesi Şehit Alpaslan Sarıkaya Caddesi üzerinde bulunan içme suyu dağıtım şebeke hattında 3.cü Şahışlardan kaynaklanan Ø 110 mm Pvc boru arızası nedeniyle 14:00 ile 17:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
       "etkilenen_yerler": "Şentepe Mahallesinin bir kısmı"
     },
-    {
-      "id": "f74c4221ab0b0bed",
-      "ilce": "YENİMAHALLE",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-28T16:05:00",
-      "tamir_tarihi": "2026-11-28T22:00:00",
-      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
-      "etkilenen_yerler": "Dempa sanayi sitesi."
-    },
-    {
-      "id": "22419bff0e55da1c",
-      "ilce": "KAZAN",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-28T16:15:00",
-      "tamir_tarihi": "2026-11-28T22:00:00",
-      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkürler",
-      "etkilenen_yerler": "Saray mah Keresteciler sanayi sitesi ne baglı cadde ve sokaklar"
-    }
-  ],
-  "gecmis": [
     {
       "id": "6c29a90b068caa19",
       "ilce": "BEYPAZARI",
