@@ -1,23 +1,25 @@
 {
-  "guncelleme": "2026-11-29T13:52:47+03:00",
+  "guncelleme": "2026-11-30T04:15:34+03:00",
   "kesintiler": [
     {
-      "id": "f74c4221ab0b0bed",
-      "ilce": "YENİMAHALLE",
+      "id": "c2dd03bec06956e6",
+      "ilce": "SİNCAN",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-28T16:05:00",
-      "tamir_tarihi": "2026-11-29T20:00:00",
-      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
-      "etkilenen_yerler": "Dempa sanayi sitesi."
-    },
+      "ariza_tarihi": "2026-11-30T02:25:00",
+      "tamir_tarihi": "2026-11-30T06:30:00",
+      "detay": "Gökçek Mahallesi Seramik CD içerisinde P Ø100 lük hatta meydana gelen arıza nedeniyle plansız su kesintisi yapılacaktır. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz. Etkilenen Yerler: Gökçek Mahallesi",
+      "etkilenen_yerler": "Gökçek mahallesi"
+    }
+  ],
+  "gecmis": [
     {
-      "id": "7e530891248b3b66",
-      "ilce": "POLATLI",
+      "id": "517fe9b9a15962aa",
+      "ilce": "MAMAK",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-29T11:20:00",
-      "tamir_tarihi": "2026-11-29T15:00:00",
-      "detay": "Değerli abonelerimiz Gülveren Mahallesi 113.cü Sokak üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 90 mm Pe 100 boru arızası nedeniyle 11:20 ile 15:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Gülveren Mahallesi ,Yeni Mezbahane civarı"
+      "ariza_tarihi": "2026-11-29T12:30:00",
+      "tamir_tarihi": "2026-11-29T17:00:00",
+      "detay": "Değerli abonelerimiz, Kıbrıs mahallesi Kıbrıs caddesi içerinde Q90 lık içme suyu hattı arızası nedeniyle,29 Kasım.2026 saat-12:30 ile 29 Kasım.2026 saat-17:00 saatleri arasında su verilemeyecektir. Etkilenen yerler ; Kıbrıs Mahallesi'nin üst kotları Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Kıbrıs Mahallesi"
     },
     {
       "id": "69c27601826f2424",
@@ -29,16 +31,14 @@
       "etkilenen_yerler": "GÜZELHİSAR MAHALLESİ GENELİ"
     },
     {
-      "id": "517fe9b9a15962aa",
-      "ilce": "MAMAK",
+      "id": "7e530891248b3b66",
+      "ilce": "POLATLI",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-29T12:30:00",
-      "tamir_tarihi": "2026-11-29T17:00:00",
-      "detay": "Değerli abonelerimiz, Kıbrıs mahallesi Kıbrıs caddesi içerinde Q90 lık içme suyu hattı arızası nedeniyle,29 Kasım.2026 saat-12:30 ile 29 Kasım.2026 saat-17:00 saatleri arasında su verilemeyecektir. Etkilenen yerler ; Kıbrıs Mahallesi'nin üst kotları Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Kıbrıs Mahallesi"
-    }
-  ],
-  "gecmis": [
+      "ariza_tarihi": "2026-11-29T11:20:00",
+      "tamir_tarihi": "2026-11-29T15:00:00",
+      "detay": "Değerli abonelerimiz Gülveren Mahallesi 113.cü Sokak üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 90 mm Pe 100 boru arızası nedeniyle 11:20 ile 15:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Gülveren Mahallesi ,Yeni Mezbahane civarı"
+    },
     {
       "id": "22419bff0e55da1c",
       "ilce": "KAZAN",
@@ -47,6 +47,15 @@
       "tamir_tarihi": "2026-11-28T22:00:00",
       "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkürler",
       "etkilenen_yerler": "Saray mah Keresteciler sanayi sitesi ne baglı cadde ve sokaklar"
+    },
+    {
+      "id": "f74c4221ab0b0bed",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-28T16:05:00",
+      "tamir_tarihi": "2026-11-29T20:00:00",
+      "detay": "Yenimahalle Susuz mahallesi Dempa sanayi sitesi içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
+      "etkilenen_yerler": "Dempa sanayi sitesi."
     },
     {
       "id": "e28d781317d5b46c",
