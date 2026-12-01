@@ -1,6 +1,62 @@
 {
-  "guncelleme": "2026-11-30T12:54:42+03:00",
+  "guncelleme": "2026-12-01T14:54:28+03:00",
   "kesintiler": [
+    {
+      "id": "f4d9da582a796b74",
+      "ilce": "POLATLI",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T09:30:00",
+      "tamir_tarihi": "2026-12-01T17:00:00",
+      "detay": "Değerli abonelerimiz Mehmetakif Mahallesi Akan Cad. üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 110 PVC boru arızası nedeniyle 09:30 ile 17:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Mehmetakif Mahallesi Bir kısmı"
+    },
+    {
+      "id": "706827527b6f3844",
+      "ilce": "ETİMESGUT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T10:30:00",
+      "tamir_tarihi": "2026-12-01T18:00:00",
+      "detay": "Değerli abonelerimiz, Etimesgut İlçesi, Şehit Osman Avcı mahallesi 2651 sokakta Ø110 dağıtım şebeke hattında oluşan arızadan kaynaklı 10:30 ile 18:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Şehit Osman Avcı Mahallesi Bir Kısmı Ve Şeker Mahallesi Bir Kısmı"
+    },
+    {
+      "id": "3197b0fdde8fc71e",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T13:05:00",
+      "tamir_tarihi": "2026-12-01T19:00:00",
+      "detay": "Macun mahallesi 227 sokak içerisinde bulunan Ø150 lik duktil boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Macun mahallesi bir kısmı, Gimat toptancılar sitesi."
+    },
+    {
+      "id": "d341a7ddd6a43ce8",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T14:35:00",
+      "tamir_tarihi": "2026-12-01T18:00:00",
+      "detay": "İnönü mahallesi 1782 sokak içerisinde bulunan Ø100 lük duktil boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "İnönü 1782 sokak, 1712 sokak etkilenmektedir."
+    },
+    {
+      "id": "92c6398a1fd2ae6e",
+      "ilce": "AKYURT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T15:00:00",
+      "tamir_tarihi": "2026-12-01T17:00:00",
+      "detay": "Akyurt Kalaba Mahallesi 1 nolu sokakta içme suyu dağıtım şebeke hattında oluşan arıza nedeniyle 01.12.2026 saat 15:00 ile 17:00 saatleri arasında su kesintisi yaşanacaktır.Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Akyurt Kalaba Mahallesi"
+    },
+    {
+      "id": "a2e25b4f86f86cab",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-01T14:50:00",
+      "tamir_tarihi": "2026-12-01T22:00:00",
+      "detay": "Yakacık mahallesi 4007 sokak içerisinde bulunan Ø300 lük çelik boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Yakacık mahallesi tamamı oyuklu mevki, bağlar mevki, memlik mahallesi, kuzey yıldızı mahallesi, yakacık mesira alanı 3608 sokak ve civarı."
+    }
+  ],
+  "gecmis": [
     {
       "id": "7222794fedc1acad",
       "ilce": "AKYURT",
@@ -11,13 +67,49 @@
       "etkilenen_yerler": "Saracalar Mahallesi"
     },
     {
-      "id": "02ec4d5faebdc0ed",
-      "ilce": "GÜDÜL",
+      "id": "a00b2d4efdd99d39",
+      "ilce": "POLATLI",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T09:20:00",
+      "ariza_tarihi": "2026-11-30T11:30:00",
       "tamir_tarihi": "2026-11-30T17:00:00",
-      "detay": "Güdül ilçesi Boyalı mahallesi Küme evlerde ana irsaliye hayttı imalat çalışması sebebi ile su kesintisi meydana gelecektir .Bilgilerinize sunarız.",
-      "etkilenen_yerler": "BOYALI MAHALLESİ"
+      "detay": "Değerli abonelerimiz Şentepe Mahallesi Kızılçam Cad. üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 110 P100 boru arızası nedeniyle 11 : 30 ile 17 : 00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Şentepe Mah. Bir kısmı."
+    },
+    {
+      "id": "927da8a27584eaa2",
+      "ilce": "SİNCAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-30T10:40:00",
+      "tamir_tarihi": "2026-11-30T20:00:00",
+      "detay": "Malıköy Mahallesi Ördek Sokak içerisinde Ø110 mm çapındaki şebeke hattında meydana gelen arıza nedeniyle plansız su kesintisi yapılmaktadır. Ekiplerimiz arızayı en kısa sürede gidermek için yoğun bir şekilde çalışmalarını sürdürmektedir. Bu süreç içerisinde gösterdiğiniz sabır ve anlayış için teşekkür eder, yaşanan rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Malıköy Mahallesi Alcı Mahallesi"
+    },
+    {
+      "id": "980b45222f77b9a5",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-30T10:35:00",
+      "tamir_tarihi": "2026-11-30T15:00:00",
+      "detay": "Yenimahalle Cumhuriyet mahallesi 5603 sokak içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
+      "etkilenen_yerler": "Cumhuriyet Mahallesi 5602 ve 5603 sokak ve civarı."
+    },
+    {
+      "id": "db3d41c1b36f6603",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-30T10:20:00",
+      "tamir_tarihi": "2026-11-30T17:00:00",
+      "detay": "Değerli abonelerimiz, Koru mahallesi 2579 cadde içerinde Q100 lük içme suyu hattı arızası nedeniyle su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "2579 cadde ve civarı, Ihlamur caddesi ve civarı, Doğa sitesi"
+    },
+    {
+      "id": "24032006a8b78a69",
+      "ilce": "ÇAMLIDERE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-11-30T10:10:00",
+      "tamir_tarihi": "2026-11-30T14:00:00",
+      "detay": "Beyler Mahallesi Işıkkaya Sokak içerisinde Ç=90mm PVC hatta oluşan arıza nedeniyle su kesintisi uygulanmaktadır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Beyler Mahallesi bir kısmı, Yayalar Mahallesi bir kısmı."
     },
     {
       "id": "245ebaad5bbb7908",
@@ -38,52 +130,14 @@
       "etkilenen_yerler": "Çubuk İlçesi Esenboğa Mahallesi Yayla sokak ve bağlı sokaklar."
     },
     {
-      "id": "24032006a8b78a69",
-      "ilce": "ÇAMLIDERE",
+      "id": "02ec4d5faebdc0ed",
+      "ilce": "GÜDÜL",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T10:10:00",
-      "tamir_tarihi": "2026-11-30T14:00:00",
-      "detay": "Beyler Mahallesi Işıkkaya Sokak içerisinde Ç=90mm PVC hatta oluşan arıza nedeniyle su kesintisi uygulanmaktadır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
-      "etkilenen_yerler": "Beyler Mahallesi bir kısmı, Yayalar Mahallesi bir kısmı."
-    },
-    {
-      "id": "db3d41c1b36f6603",
-      "ilce": "ÇANKAYA",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T10:20:00",
+      "ariza_tarihi": "2026-11-30T09:20:00",
       "tamir_tarihi": "2026-11-30T17:00:00",
-      "detay": "Değerli abonelerimiz, Koru mahallesi 2579 cadde içerinde Q100 lük içme suyu hattı arızası nedeniyle su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "2579 cadde ve civarı, Ihlamur caddesi ve civarı, Doğa sitesi"
+      "detay": "Güdül ilçesi Boyalı mahallesi Küme evlerde ana irsaliye hayttı imalat çalışması sebebi ile su kesintisi meydana gelecektir .Bilgilerinize sunarız.",
+      "etkilenen_yerler": "BOYALI MAHALLESİ"
     },
-    {
-      "id": "980b45222f77b9a5",
-      "ilce": "YENİMAHALLE",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T10:35:00",
-      "tamir_tarihi": "2026-11-30T15:00:00",
-      "detay": "Yenimahalle Cumhuriyet mahallesi 5603 sokak içerisinde bulunan peØ100 lük boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür",
-      "etkilenen_yerler": "Cumhuriyet Mahallesi 5602 ve 5603 sokak ve civarı."
-    },
-    {
-      "id": "927da8a27584eaa2",
-      "ilce": "SİNCAN",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T10:40:00",
-      "tamir_tarihi": "2026-11-30T20:00:00",
-      "detay": "Malıköy Mahallesi Ördek Sokak içerisinde Ø110 mm çapındaki şebeke hattında meydana gelen arıza nedeniyle plansız su kesintisi yapılmaktadır. Ekiplerimiz arızayı en kısa sürede gidermek için yoğun bir şekilde çalışmalarını sürdürmektedir. Bu süreç içerisinde gösterdiğiniz sabır ve anlayış için teşekkür eder, yaşanan rahatsızlıktan dolayı özür dileriz.",
-      "etkilenen_yerler": "Malıköy Mahallesi Alcı Mahallesi"
-    },
-    {
-      "id": "a00b2d4efdd99d39",
-      "ilce": "POLATLI",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-11-30T11:30:00",
-      "tamir_tarihi": "2026-11-30T17:00:00",
-      "detay": "Değerli abonelerimiz Şentepe Mahallesi Kızılçam Cad. üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 110 P100 boru arızası nedeniyle 11 : 30 ile 17 : 00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "Şentepe Mah. Bir kısmı."
-    }
-  ],
-  "gecmis": [
     {
       "id": "c2dd03bec06956e6",
       "ilce": "SİNCAN",
