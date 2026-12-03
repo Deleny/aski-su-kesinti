@@ -1,23 +1,25 @@
 {
-  "guncelleme": "2026-12-02T13:34:55+03:00",
+  "guncelleme": "2026-12-03T15:50:21+03:00",
   "kesintiler": [
     {
-      "id": "fceda734e848309b",
-      "ilce": "YENİMAHALLE",
+      "id": "85f854bb30420d48",
+      "ilce": "SİNCAN",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-02T11:30:00",
-      "tamir_tarihi": "2026-12-02T17:00:00",
-      "detay": "Turgut Özal Mahallesi 1467/1 Cadde içindeki peØ160'lık borudaki arıza sebebiyle kesintisi yapılmıştır arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Turgut özal mahallesi 1467/1 cd ve çevresi"
-    },
+      "ariza_tarihi": "2026-12-03T14:20:00",
+      "tamir_tarihi": "2026-12-03T17:30:00",
+      "detay": "Ahi Evran Mahallesi Sincan Sanayi içerisinde hat deplasesi çalışması sebebiyle su kesintisi yapılmıştır. Arızanın en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Ahi Evran Mahallesi Sincan Sanayisi bir kısmı"
+    }
+  ],
+  "gecmis": [
     {
-      "id": "865e4377d5e883c0",
-      "ilce": "ÇUBUK",
+      "id": "a99274a4c7e2718c",
+      "ilce": "BEYPAZARI",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-02T11:45:00",
+      "ariza_tarihi": "2026-12-02T12:05:00",
       "tamir_tarihi": "2026-12-02T17:00:00",
-      "detay": "Çubuk İlçesi Tahtayazı Mahallesinde anlık oluşan arıza nedeniyle plansız su kesintisi yapılmaktadır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Çubuk İlçesi Aşağı Çavundur Mahallesi Toki"
+      "detay": "Değerli abonelerimiz, Ayvaşık Mahallesi Alparslan Türkeş bulvarında bulunan 160 lik PVC Boru hattında çalışma esnasında oluşan arıza nedeni ile plansız su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Ayvaşık Mahallesi Alparslan Türkeş bulvarı Ve Azmak Mevkii civarı"
     },
     {
       "id": "e22a5147ee0d487c",
@@ -29,13 +31,22 @@
       "etkilenen_yerler": "Ostim Örnek Sanayi Sitesi"
     },
     {
-      "id": "a99274a4c7e2718c",
-      "ilce": "BEYPAZARI",
+      "id": "865e4377d5e883c0",
+      "ilce": "ÇUBUK",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-02T12:05:00",
+      "ariza_tarihi": "2026-12-02T11:45:00",
       "tamir_tarihi": "2026-12-02T17:00:00",
-      "detay": "Değerli abonelerimiz, Ayvaşık Mahallesi Alparslan Türkeş bulvarında bulunan 160 lik PVC Boru hattında çalışma esnasında oluşan arıza nedeni ile plansız su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Ayvaşık Mahallesi Alparslan Türkeş bulvarı Ve Azmak Mevkii civarı"
+      "detay": "Çubuk İlçesi Tahtayazı Mahallesinde anlık oluşan arıza nedeniyle plansız su kesintisi yapılmaktadır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Çubuk İlçesi Aşağı Çavundur Mahallesi Toki"
+    },
+    {
+      "id": "fceda734e848309b",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-02T11:30:00",
+      "tamir_tarihi": "2026-12-02T17:00:00",
+      "detay": "Turgut Özal Mahallesi 1467/1 Cadde içindeki peØ160'lık borudaki arıza sebebiyle kesintisi yapılmıştır arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Turgut özal mahallesi 1467/1 cd ve çevresi"
     },
     {
       "id": "da026889b667565c",
@@ -45,9 +56,7 @@
       "tamir_tarihi": "2026-12-02T17:00:00",
       "detay": "Değerli abonelerimiz, Etimesgut İlçesi,Yeni Bağlıca mahallesi 2321 sokakta Ø 100 dağıtım şebeke hattında oluşan arızadan kaynaklı 10:50 ile 17:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
       "etkilenen_yerler": ": Yeni Bağlıca Bir Kısmı"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "92c6398a1fd2ae6e",
       "ilce": "AKYURT",
