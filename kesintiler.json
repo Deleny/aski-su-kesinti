@@ -1,6 +1,80 @@
 {
-  "guncelleme": "2026-12-03T15:50:21+03:00",
+  "guncelleme": "2026-12-04T11:12:32+03:00",
   "kesintiler": [
+    {
+      "id": "6efd6028c8f595c1",
+      "ilce": "ETİMESGUT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T00:05:00",
+      "tamir_tarihi": "2026-12-04T12:00:00",
+      "detay": "Değerli abonelerimiz, Etimesgut İlçesi Şehit Ali Mahallesi içerisinde Ø110 dağıtım şebeke hattında oluşan arızadan kaynaklı 00:05 ile 12:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Şehit Ali Mahallesi Bir Kısmı"
+    },
+    {
+      "id": "f6226a9c82bdb7fe",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T09:20:00",
+      "tamir_tarihi": "2026-12-04T14:00:00",
+      "detay": "Değerli abonelerimiz ,Mürsel Uluç mahallesi, 942 sokak içi 100'lük içme suyu hattı arıza çalışması nedeniyle su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Mürsel Uluç mahallesi"
+    },
+    {
+      "id": "44e9ce347912b285",
+      "ilce": "ALTINDAĞ",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T09:25:00",
+      "tamir_tarihi": "2026-12-04T18:00:00",
+      "detay": "Değerli abonelerimiz Zübeyde Hanım Mahallesi Kazım Karabekir Caddesi içerisinde meydana gelen içme suyu şebeke hattındaki arızadan dolayı plansız su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Zübeyde Hanım Mahallesinin tamamı"
+    },
+    {
+      "id": "bb7b4aa8a2c187a8",
+      "ilce": "ÇUBUK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T09:30:00",
+      "tamir_tarihi": "2026-12-04T15:00:00",
+      "detay": "Çubuk İlçesi Atatürk Mahallesi Eren Sokakta anlık oluşan arıza nedeniyle plansız su kesintisi yapılmaktadır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Atatürk Mahallesi Bosna Hersek Caddesine Bağlı Sokaklar"
+    },
+    {
+      "id": "51b3bbdafd4f548d",
+      "ilce": "GÖLBAŞI",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T10:00:00",
+      "tamir_tarihi": "2026-12-04T15:00:00",
+      "detay": "Değerli abonelerimiz, Kızılcaşar Mahallesi Turhan caddesi üzerinde 100’lük içme suyu hattında yapılacak olan branşman bağlantısı çalışması nedeniyle su kesintisi yapılmıştır. Kızılcaşar ile Hacılar Mahallelerinin bir kısmı 04 Aralık 2026 saat- 10:00 ile 04 Aralık 2026 saat- 15:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Kızılcaşar ile Hacılar Mahallelerinin bir kısmı"
+    },
+    {
+      "id": "2258d1247204cc3a",
+      "ilce": "SİNCAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T10:05:00",
+      "tamir_tarihi": "2026-12-04T13:00:00",
+      "detay": "Sincan ilçesi Mustafa Kemal Mahallesi İnönü Caddesi içerisinde Ø110 mm çapındaki şebeke hattında oluşan üçüncü şahıslardan (firma) kaynaklı arıza nedeniyle plansız su kesintisi yaşanmaktadır. Ekiplerimiz arızayı en kısa sürede gidermek için yoğun bir şekilde çalışmaktadır. Bu süreçte gösterdiğiniz sabır ve anlayış için teşekkür eder, yaşanan rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Mustafa Kemal Mahallesi'nin bir kısmı, Fevzi Çakmak Mahallesi'nin bir kısmı."
+    },
+    {
+      "id": "250a53a683b0b175",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T10:10:00",
+      "tamir_tarihi": "2026-12-04T17:00:00",
+      "detay": "Yeni Batı mahallesi Erciyes caddesi içerisinde bulunan Ø150 lik duktil boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Yeni Batı Mahallesi tamamı"
+    },
+    {
+      "id": "7f8427880335c5c2",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-04T10:50:00",
+      "tamir_tarihi": "2026-12-04T14:00:00",
+      "detay": "Değerli abonelerimiz, Yıldızevler mahallesi, Şehit Mustafa Doğan caddesi içi 110'luk içme suyu hattı arıza çalışması nedeniyle su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Yıldızevler mahallesi, Güzeltepe mahallesi"
+    }
+  ],
+  "gecmis": [
     {
       "id": "85f854bb30420d48",
       "ilce": "SİNCAN",
@@ -9,9 +83,7 @@
       "tamir_tarihi": "2026-12-03T17:30:00",
       "detay": "Ahi Evran Mahallesi Sincan Sanayi içerisinde hat deplasesi çalışması sebebiyle su kesintisi yapılmıştır. Arızanın en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
       "etkilenen_yerler": "Ahi Evran Mahallesi Sincan Sanayisi bir kısmı"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "a99274a4c7e2718c",
       "ilce": "BEYPAZARI",
