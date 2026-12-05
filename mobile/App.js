@@ -99,16 +99,31 @@ function zamanDurumu(kesinti) {
   return { metin: 'Tahmini bitiş saati geçti', gecikti: true };
 }
 
-// Tek bir kesintiyi gösteren kart. "yeni" doğruysa ilçe adının yanında etiket çıkar.
-// "gecmis" doğruysa (biten kesinti) zaman durumu satırı gösterilmez.
-function KesintiKarti({ kesinti, yeni, gecmis }) {
+// Detay metni bundan uzunsa ilk 2 satırı gösterip gerisini katlıyoruz
+const DETAY_KISA_SINIR = 120;
+
+// Tek bir kesintiyi gösteren kart.
+// yeni: ilçe adının yanında "YENİ" etiketi çıkar.
+// gecmis: biten kesinti; zaman durumu satırı gösterilmez.
+// ilceGoster: "Tümü" seçiliyken true. Bir ilçe seçiliyken her kartta aynı ad
+// tekrar etmesin diye ilçe adını göstermiyoruz.
+function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
+  const [detayAcik, setDetayAcik] = useState(false);
   const durum = gecmis ? null : zamanDurumu(kesinti);
+  const ustSatirVar = ilceGoster || yeni;
+  const detayUzun = kesinti.detay.length > DETAY_KISA_SINIR;
   return (
     <View style={styles.kart}>
-      <View style={styles.kartUst}>
-        <Text style={styles.kartIlce}>{kesinti.ilce}</Text>
-        {yeni && <Text style={styles.yeniEtiketi}>YENİ</Text>}
-      </View>
+      {ustSatirVar && (
+        <View style={styles.kartUst}>
+          {ilceGoster && <Text style={styles.kartIlce}>{kesinti.ilce}</Text>}
+          {yeni && <Text style={styles.yeniEtiketi}>YENİ</Text>}
+        </View>
+      )}
+
+      {/* Kartın asıl bilgisi: hangi mahalleler etkileniyor */}
+      <Text style={[styles.etiket, !ustSatirVar && styles.etiketIlk]}>Etkilenen yerler</Text>
+      <Text style={styles.etkilenen}>{kesinti.etkilenen_yerler}</Text>
       <Text style={styles.kartKaynak}>{kesinti.kaynak}</Text>
       {durum && (
         <Text style={[styles.zamanDurumu, durum.gecikti && styles.zamanDurumuGecikti]}>
@@ -127,11 +142,22 @@ function KesintiKarti({ kesinti, yeni, gecmis }) {
         </View>
       </View>
 
-      <Text style={styles.etiket}>Etkilenen yerler</Text>
-      <Text style={styles.metin}>{kesinti.etkilenen_yerler}</Text>
-
+      {/* ASKİ'nin açıklaması çoğu zaman kalıp cümleler; uzunsa katlı başlıyor */}
       <Text style={styles.etiket}>Detay</Text>
-      <Text style={styles.metin}>{kesinti.detay}</Text>
+      <Text style={styles.metin} numberOfLines={detayUzun && !detayAcik ? 2 : undefined}>
+        {kesinti.detay}
+      </Text>
+      {detayUzun && (
+        <Pressable
+          onPress={() => setDetayAcik(!detayAcik)}
+          accessibilityRole="button"
+          hitSlop={10}
+        >
+          <Text style={styles.detayButonu}>
+            {detayAcik ? 'Daha az göster' : 'Devamını göster'}
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -279,6 +305,7 @@ export default function App() {
             kesinti={item}
             yeni={sekme === 'simdi' && yeniIdler.includes(item.id)}
             gecmis={sekme === 'gecmis'}
+            ilceGoster={secilenIlce === 'Tümü'}
           />
         )}
         contentContainerStyle={styles.liste}
@@ -445,7 +472,10 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     overflow: 'hidden', // iOS'ta köşe yuvarlaması yazıda da görünsün diye
   },
-  kartKaynak: { fontSize: 14, color: '#5b6470', marginTop: 2 },
+  kartKaynak: { fontSize: 14, color: '#5b6470', marginTop: 4 },
+  etkilenen: { fontSize: 17, lineHeight: 23, fontWeight: '600', color: '#1a1a1a' },
+  etiketIlk: { marginTop: 0 },
+  detayButonu: { fontSize: 14, fontWeight: '600', color: '#0b5cab', marginTop: 6 },
   zamanDurumu: { fontSize: 15, fontWeight: '600', color: '#0b5cab', marginTop: 10 },
   zamanDurumuGecikti: { color: '#a63d00' },
   saatSatiri: { flexDirection: 'row', marginTop: 4 },

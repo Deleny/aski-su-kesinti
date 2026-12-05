@@ -89,11 +89,18 @@ def duz_metin(metin):
     return metin
 
 
-def kesinti_karti(kesinti, gecmis=False):
+def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
     """Tek bir kesintiyi çerçeveli bir kutu içinde gösterir.
-    gecmis=True ise (biten kesinti) zaman durumu satırı gösterilmez."""
+    gecmis=True ise (biten kesinti) zaman durumu satırı gösterilmez.
+    ilce_goster=False ise ilçe adı yazılmaz: bir ilçe seçiliyken her kartta
+    aynı ad tekrar ederdi."""
     with st.container(border=True):
-        st.markdown(f"#### {kesinti['ilce']}")
+        if ilce_goster:
+            st.markdown(f"#### {kesinti['ilce']}")
+
+        # Kartın asıl bilgisi: hangi mahalleler etkileniyor
+        st.caption("Etkilenen yerler")
+        st.markdown(f"**{duz_metin(kesinti['etkilenen_yerler'])}**")
         st.caption(duz_metin(kesinti["kaynak"]))
 
         if not gecmis:
@@ -106,19 +113,18 @@ def kesinti_karti(kesinti, gecmis=False):
         st.markdown(f"**Arıza:** {tarih_yaz(kesinti['ariza_tarihi'])}  \n"
                     f"**Tahmini tamir:** {tarih_yaz(kesinti['tamir_tarihi'])}")
 
-        st.caption("Etkilenen yerler")
-        st.markdown(duz_metin(kesinti["etkilenen_yerler"]))
-        st.caption("Detay")
-        st.markdown(duz_metin(kesinti["detay"]))
+        # ASKİ'nin açıklaması çoğu zaman kalıp cümleler; kapalı bir kutuda duruyor
+        with st.expander("Detay"):
+            st.markdown(duz_metin(kesinti["detay"]))
 
 
-def liste_goster(kesintiler, bos_mesaj, gecmis=False):
+def liste_goster(kesintiler, bos_mesaj, gecmis=False, ilce_goster=True):
     """Kesinti listesini ya da liste boşsa bilgi mesajını gösterir.
     bos_mesaj None ise boş listede hiçbir şey yazılmaz."""
     if not kesintiler and bos_mesaj:
         st.info(bos_mesaj)
     for kesinti in kesintiler:
-        kesinti_karti(kesinti, gecmis)
+        kesinti_karti(kesinti, gecmis, ilce_goster)
 
 
 st.set_page_config(page_title="ASKİ Su Kesintileri", page_icon="💧")
@@ -191,10 +197,11 @@ else:
 sekme_simdi, sekme_gecmis = st.tabs([f"Şu an ({len(su_anki)})", f"Geçmiş ({len(biten)})"])
 with sekme_simdi:
     # Boşsa bir şey yazmıyoruz: cevap zaten yukarıdaki kutuda
-    liste_goster(su_anki, None)
+    liste_goster(su_anki, None, ilce_goster=(ilce == "Tümü"))
 with sekme_gecmis:
     liste_goster(biten, "Son 30 günde biten kesinti yok." if ilce == "Tümü"
-                 else "Bu ilçede son 30 günde biten kesinti yok.", gecmis=True)
+                 else "Bu ilçede son 30 günde biten kesinti yok.",
+                 gecmis=True, ilce_goster=(ilce == "Tümü"))
 
 st.caption("Veriler ASKİ'nin sitesinden otomatik alınıyor ve gecikmeli olabilir. "
            "Güncel resmî bilgi için: [aski.gov.tr](https://www.aski.gov.tr/tr/Kesinti.aspx)")
