@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-05T02:46:10+03:00",
+  "guncelleme": "2026-12-05T07:45:17+03:00",
   "kesintiler": [
     {
       "id": "3365fab0087e3aec",
@@ -15,7 +15,7 @@
       "ilce": "KEÇİÖREN",
       "kaynak": "Arıza Kaynaklı",
       "ariza_tarihi": "2026-12-04T20:10:00",
-      "tamir_tarihi": "2026-12-05T04:00:00",
+      "tamir_tarihi": "2026-12-05T08:00:00",
       "detay": "Karşıyaka mahallesi kayı cad. içerinde Q 100 şebeke hattında meydana gelen arızadan dolayı tamirini yapmak için su kesintisi yapılmaktadır verdiğimiz rahatsızlık için özür dileriz",
       "etkilenen_yerler": "keçiören karşıyaka - kafkas mh ve civarı pursaklar mimar sinan mah bir kısmı"
     },
@@ -27,6 +27,15 @@
       "tamir_tarihi": "2026-12-05T08:00:00",
       "detay": "Yuvaköy mahallesi 3703 sokak içerisinde bulunan Ø500 lük duktil boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmaklar CAD civarı"
+    },
+    {
+      "id": "0c732e056db60cda",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-05T04:10:00",
+      "tamir_tarihi": "2026-12-05T14:00:00",
+      "detay": "Karacakaya mahallesi 2700 cad.Ençağ Saklıkent Sitesi içerisinde bulunan PE 110 boru arızası nedeniyle plansız su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "2700 Cad,Ençağ Saklıkent sitesi,Mebuskent sitesi,Mebuskent vilları ve civarı..."
     }
   ],
   "gecmis": [
