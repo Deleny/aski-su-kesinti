@@ -6,6 +6,7 @@ primaryColor = "#0b5cab"
 backgroundColor = "#f2f4f7"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#1a1a1a"
+linkColor = "#0b5cab"     # Streamlit'in varsayılan link mavisi yerine bizim mavi
 
 [client]
 toolbarMode = "minimal"   # sağ üstteki "Deploy" tuşunu gizler

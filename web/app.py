@@ -12,6 +12,9 @@ JSON_ADRESI = "https://raw.githubusercontent.com/Deleny/aski-su-kesinti/main/kes
 # Streamlit Cloud'un sunucusu UTC saatiyle çalışıyor; hesapları Türkiye saatiyle yapıyoruz
 TURKIYE_SAATI = timezone(timedelta(hours=3))
 
+# Geçmiş sekmesinde bir seferde gösterilen kesinti sayısı
+GECMIS_ADIM = 10
+
 # "Tümü" ve Ankara'nın 25 ilçesi; scraper'ın yazdığı adlarla birebir aynı
 ILCELER = [
     "Tümü",
@@ -96,7 +99,9 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
     aynı ad tekrar ederdi."""
     with st.container(border=True):
         if ilce_goster:
-            st.markdown(f"#### {kesinti['ilce']}")
+            # h2 başlık: ekran okuyucular sayfa başlığından (h1) sonra seviye atlamasın.
+            # anchor=False: başlığın yanında link ikonu çıkmasın.
+            st.header(kesinti["ilce"], anchor=False)
         if gecmis:
             st.markdown(":gray-badge[Bitti]")  # biten kesintiyi süren kesintiden ayırır
 
@@ -131,19 +136,40 @@ def liste_goster(kesintiler, bos_mesaj, gecmis=False, ilce_goster=True):
 
 
 st.set_page_config(page_title="ASKİ Su Kesintileri", page_icon="💧")
-# Streamlit'in sayfa üstündeki büyük boşluğunu küçült (GES projesindeki gibi)
-st.html("<style>[data-testid='stMainBlockContainer'] { padding-top: 2.5rem; }</style>")
+# Streamlit'in varsayılanlarına birkaç küçük düzeltme:
+# - sayfa üstündeki büyük boşluk küçülsün (GES projesindeki gibi)
+# - telefonda sayfa başlığı tek satıra sığsın, kart başlıkları (h2) küçük kalsın
+# - soluk alt yazılar (caption) okunur olsun: 5,4:1 kontrast
+# - telefonda ilçe kutusu ile Yenile butonu alt alta düşmesin
+st.html("""<style>
+[data-testid='stMainBlockContainer'] { padding-top: 2.5rem; }
+h1 { font-size: 2rem !important; }
+[data-testid='stHeading'] h2 { font-size: 1.25rem !important; padding: 0.25rem 0 0 !important; }
+[data-testid='stCaptionContainer'] { color: #5b6470 !important; opacity: 1 !important; }
+p { text-wrap: pretty; }  /* paragrafın son satırında tek kelime kalmasın */
+@media (max-width: 640px) {
+  [data-testid='stHorizontalBlock'] { flex-wrap: nowrap !important; }
+  [data-testid='stColumn'] { min-width: 0 !important; }
+}
+</style>""")
 st.title("ASKİ Su Kesintileri")
 
-# --- Veriyi indir; olmazsa hata mesajı ve tekrar dene butonu ---
+# --- Veriyi indir ---
+# Başarılı her indirmeyi sakla; sonra indirme başarısız olursa en son listeyi gösteririz.
 try:
     veri, son_kontrol = veriyi_getir()
+    st.session_state["son_veri"] = (veri, son_kontrol)
 except (requests.RequestException, ValueError):
-    st.error("Veriler alınamadı. İnternet bağlantını kontrol edip tekrar dene.")
-    if st.button("Tekrar dene"):
-        st.cache_data.clear()
-        st.rerun()
-    st.stop()  # sayfanın geri kalanını çizme
+    if "son_veri" in st.session_state:
+        veri, son_kontrol = st.session_state["son_veri"]
+        st.warning("Liste şu an güncellenemedi; en son alınan liste gösteriliyor.")
+    else:
+        st.error("Kesinti listesi şu an alınamadı. Biraz sonra tekrar dene. "
+                 "Güncel resmî liste: [aski.gov.tr](https://www.aski.gov.tr/tr/Kesinti.aspx)")
+        if st.button("Tekrar dene"):
+            st.cache_data.clear()
+            st.rerun()
+        st.stop()  # sayfanın geri kalanını çizme
 
 # --- İlçe seçimi ---
 # Seçilen ilçe adres çubuğunda (?ilce=MAMAK) tutulur; sayfayı yer imine
@@ -223,9 +249,19 @@ with sekme_simdi:
     # Boşsa bir şey yazmıyoruz: cevap zaten yukarıdaki kutuda
     liste_goster(su_anki, None, ilce_goster=(ilce == "Tümü"))
 with sekme_gecmis:
-    liste_goster(biten, "Son 30 günde biten kesinti yok." if ilce == "Tümü"
+    # Geçmiş 100'ü aşabiliyor; hepsini birden çizmek yerine 10'ar 10'ar gösteriyoruz.
+    # Kaç tanesinin açık olduğu, sayfa yeniden çizilince unutulmasın diye session_state'te.
+    if "gecmis_sayisi" not in st.session_state:
+        st.session_state["gecmis_sayisi"] = GECMIS_ADIM
+    gorunen = biten[:st.session_state["gecmis_sayisi"]]
+    liste_goster(gorunen, "Son 30 günde biten kesinti yok." if ilce == "Tümü"
                  else "Bu ilçede son 30 günde biten kesinti yok.",
                  gecmis=True, ilce_goster=(ilce == "Tümü"))
+    kalan = len(biten) - len(gorunen)
+    if kalan > 0 and st.button(f"Daha fazla göster ({kalan} kesinti daha)"):
+        st.session_state["gecmis_sayisi"] += GECMIS_ADIM
+        st.rerun()
 
-st.caption("Veriler ASKİ'nin sitesinden otomatik alınıyor ve gecikmeli olabilir. "
-           "Güncel resmî bilgi için: [aski.gov.tr](https://www.aski.gov.tr/tr/Kesinti.aspx)")
+# Link caption'ın içinde olunca soluklaşıp okunmuyordu; ayrı satırda, tam renkli
+st.caption("Veriler ASKİ'nin sitesinden otomatik alınıyor ve gecikmeli olabilir.")
+st.markdown("[Güncel resmî liste: aski.gov.tr](https://www.aski.gov.tr/tr/Kesinti.aspx)")

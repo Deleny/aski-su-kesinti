@@ -4,7 +4,6 @@ import {
   FlatList,
   Linking,
   Modal,
-  Platform,
   Pressable,
   StatusBar,
   StyleSheet,
@@ -12,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Kesinti listesinin okunduğu adres (GitHub'daki repodan gelir)
 const JSON_ADRESI =
@@ -26,6 +26,9 @@ const ILCE_ANAHTARI = 'secilenIlce';
 // Son açılışta görülen kesintilerin id'lerinin saklandığı anahtar ("YENİ" etiketi için)
 const GORULEN_ANAHTARI = 'gorulenKesintiler';
 
+// En son başarıyla indirilen listenin saklandığı anahtar (internet yokken gösterilir)
+const SON_VERI_ANAHTARI = 'sonVeri';
+
 // "Tümü" ve Ankara'nın 25 ilçesi. Yazılış, scraper'ın ürettiği
 // ilçe adlarıyla (Türkçe büyük harf) birebir aynı olmalı.
 const ILCELER = [
@@ -36,10 +39,6 @@ const ILCELER = [
   'KALECİK', 'KEÇİÖREN', 'KIZILCAHAMAM', 'MAMAK', 'NALLIHAN',
   'POLATLI', 'PURSAKLAR', 'SİNCAN', 'ŞEREFLİKOÇHİSAR', 'YENİMAHALLE',
 ];
-
-// Başlığın saat/pil çubuğunun altında kalmaması için üstten bırakılan boşluk.
-// Android bu yüksekliği veriyor; iOS vermediği için sabit bir değer kullanıyoruz.
-const UST_BOSLUK = Platform.OS === 'ios' ? 56 : StatusBar.currentHeight;
 
 // "2026-11-15T12:40:00" -> "15.11.2026 12:40"
 // Bilerek Date kullanmıyoruz: saatler zaten Türkiye saati, telefonun
@@ -169,7 +168,18 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
   );
 }
 
+// Telefonun saat çubuğu, çentiği ve alttaki ana ekran çizgisinin yüksekliğini
+// öğrenebilmek için ekranı SafeAreaProvider ile sarıyoruz.
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AnaEkran />
+    </SafeAreaProvider>
+  );
+}
+
+function AnaEkran() {
+  const kenar = useSafeAreaInsets(); // telefonun kenar boşlukları (üst, alt...)
   const [kesintiler, setKesintiler] = useState([]); // şu an süren kesintiler
   const [gecmis, setGecmis] = useState([]); // son 30 günde biten kesintiler
   const [sekme, setSekme] = useState('simdi'); // 'simdi' ya da 'gecmis'
@@ -178,10 +188,20 @@ export default function App() {
   const [yukleniyor, setYukleniyor] = useState(true); // ilk açılış
   const [yenileniyor, setYenileniyor] = useState(false); // aşağı çekme
   const [hata, setHata] = useState(false);
+  const [eskiVeri, setEskiVeri] = useState(false); // internet yok, kayıtlı liste gösteriliyor
   const [secilenIlce, setSecilenIlce] = useState('Tümü');
   const [modalAcik, setModalAcik] = useState(false);
 
-  // JSON'u internetten indirir. Başarısız olursa hata durumuna geçer.
+  // İndirilen (ya da telefonda kayıtlı) veriyi ekrana koyar
+  function veriyiGoster(veri) {
+    setKesintiler(yeniyeGoreSirala(veri.kesintiler));
+    // Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
+    setGecmis(yeniyeGoreSirala(Array.isArray(veri.gecmis) ? veri.gecmis : []));
+    setGuncelleme(veri.guncelleme);
+  }
+
+  // JSON'u internetten indirir. İnternet yoksa en son indirilen listeyi gösterir;
+  // o da yoksa hata durumuna geçer.
   async function veriyiGetir() {
     try {
       // Sona eklenen "?t=..." her seferinde farklı olduğu için
@@ -190,14 +210,21 @@ export default function App() {
       if (!yanit.ok) throw new Error('HTTP ' + yanit.status);
       const veri = await yanit.json();
       if (!Array.isArray(veri.kesintiler)) throw new Error('Beklenmeyen veri');
-      setKesintiler(yeniyeGoreSirala(veri.kesintiler));
-      // Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
-      setGecmis(yeniyeGoreSirala(Array.isArray(veri.gecmis) ? veri.gecmis : []));
-      setGuncelleme(veri.guncelleme);
+      veriyiGoster(veri);
       setHata(false);
+      setEskiVeri(false);
+      AsyncStorage.setItem(SON_VERI_ANAHTARI, JSON.stringify(veri)).catch(() => {});
       await yenileriIsaretle(veri.kesintiler);
     } catch (e) {
-      setHata(true);
+      try {
+        const kayitli = await AsyncStorage.getItem(SON_VERI_ANAHTARI);
+        if (kayitli === null) throw new Error('Kayıtlı liste yok');
+        veriyiGoster(JSON.parse(kayitli));
+        setEskiVeri(true);
+        setHata(false);
+      } catch (e2) {
+        setHata(true);
+      }
     }
   }
 
@@ -302,9 +329,9 @@ export default function App() {
   } else if (hata) {
     icerik = (
       <View style={styles.orta}>
-        <Text style={styles.ortaBaslik}>Veriler alınamadı</Text>
+        <Text style={styles.ortaBaslik}>Kesinti listesi alınamadı</Text>
         <Text style={styles.ortaMetin}>İnternet bağlantını kontrol edip tekrar dene.</Text>
-        <Pressable style={styles.buton} onPress={tekrarDene}>
+        <Pressable style={styles.buton} onPress={tekrarDene} accessibilityRole="button">
           <Text style={styles.butonYazi}>Tekrar dene</Text>
         </Pressable>
       </View>
@@ -322,7 +349,8 @@ export default function App() {
             ilceGoster={secilenIlce === 'Tümü'}
           />
         )}
-        contentContainerStyle={styles.liste}
+        // Alttaki ana ekran çizgisi son kartın üstüne binmesin
+        contentContainerStyle={[styles.liste, { paddingBottom: 40 + kenar.bottom }]}
         refreshing={yenileniyor}
         onRefresh={yenile}
         ListEmptyComponent={
@@ -351,10 +379,19 @@ export default function App() {
     <View style={styles.ekran}>
       <StatusBar barStyle="light-content" />
 
-      {/* Üst kısım: başlık, ilçe seçimi, son güncelleme */}
-      <View style={styles.ust}>
-        <Text style={styles.baslik}>ASKİ Su Kesintileri</Text>
-        <Pressable style={styles.ilceButonu} onPress={() => setModalAcik(true)}>
+      {/* Üst kısım: başlık, ilçe seçimi, son güncelleme.
+          Üst boşluk telefonun saat çubuğu / çentik yüksekliği kadar. */}
+      <View style={[styles.ust, { paddingTop: kenar.top + 8 }]}>
+        <Text style={styles.baslik} accessibilityRole="header">
+          ASKİ Su Kesintileri
+        </Text>
+        {/* Ekran okuyucu "aşağı üçgen" okumasın diye etiketi biz veriyoruz */}
+        <Pressable
+          style={styles.ilceButonu}
+          onPress={() => setModalAcik(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`İlçe seç. Seçili: ${secilenIlce}`}
+        >
           <Text style={styles.ilceButonuYazi}>İlçe: {secilenIlce}</Text>
           <Text style={styles.ilceButonuYazi}>▼</Text>
         </Pressable>
@@ -365,10 +402,12 @@ export default function App() {
         </Text>
 
         {/* Şu an / Geçmiş seçimi; parantez içinde seçili ilçedeki sayı */}
-        <View style={styles.sekmeler}>
+        <View style={styles.sekmeler} accessibilityRole="tablist">
           <Pressable
             style={[styles.sekme, sekme === 'simdi' && styles.sekmeSecili]}
             onPress={() => setSekme('simdi')}
+            accessibilityRole="tab"
+            aria-selected={sekme === 'simdi'}
           >
             <Text style={sekme === 'simdi' ? styles.sekmeYaziSecili : styles.sekmeYazi}>
               Şu an ({suAnkiler.length})
@@ -377,6 +416,8 @@ export default function App() {
           <Pressable
             style={[styles.sekme, sekme === 'gecmis' && styles.sekmeSecili]}
             onPress={() => setSekme('gecmis')}
+            accessibilityRole="tab"
+            aria-selected={sekme === 'gecmis'}
           >
             <Text style={sekme === 'gecmis' ? styles.sekmeYaziSecili : styles.sekmeYazi}>
               Geçmiş ({bitenler.length})
@@ -386,10 +427,23 @@ export default function App() {
       </View>
 
       {/* Seçili ilçenin durumu: turuncu = kesinti var, yeşil = yok */}
+      {/* accessibilityLiveRegion: ilçe değişince Android'in ekran okuyucusu yeni cümleyi okur */}
       {!yukleniyor && !hata && (
-        <View style={[styles.durumSatiri, baslamisSayisi > 0 ? styles.durumVar : styles.durumYok]}>
+        <View
+          style={[styles.durumSatiri, baslamisSayisi > 0 ? styles.durumVar : styles.durumYok]}
+          accessibilityLiveRegion="polite"
+        >
           <Text style={baslamisSayisi > 0 ? styles.durumVarYazi : styles.durumYokYazi}>
             {durumMetni}
+          </Text>
+        </View>
+      )}
+
+      {/* İnternet yoksa telefonda kayıtlı son liste gösteriliyor; bunu açıkça söylüyoruz */}
+      {eskiVeri && !yukleniyor && (
+        <View style={styles.eskiVeriSatiri}>
+          <Text style={styles.eskiVeriYazi}>
+            İnternete bağlanılamadı; en son indirilen liste gösteriliyor. Yenilemek için aşağı çek.
           </Text>
         </View>
       )}
@@ -404,7 +458,7 @@ export default function App() {
             <View style={styles.modalUst}>
               <Text style={styles.modalBaslik}>İlçe seç</Text>
               {/* iPhone'da geri tuşu yok; pencereden çıkışı görünür yapıyoruz */}
-              <Pressable onPress={() => setModalAcik(false)} hitSlop={10}>
+              <Pressable onPress={() => setModalAcik(false)} hitSlop={10} accessibilityRole="button">
                 <Text style={styles.kapatYazi}>Kapat</Text>
               </Pressable>
             </View>
@@ -414,7 +468,13 @@ export default function App() {
               renderItem={({ item }) => {
                 const sayi = ilceKesintiSayisi(item);
                 return (
-                  <Pressable style={styles.ilceSatiri} onPress={() => ilceSec(item)}>
+                  <Pressable
+                    style={styles.ilceSatiri}
+                    onPress={() => ilceSec(item)}
+                    accessibilityRole="button"
+                    aria-selected={item === secilenIlce}
+                    accessibilityLabel={sayi > 0 ? `${item}, ${sayi} kesinti` : item}
+                  >
                     <Text style={item === secilenIlce ? styles.ilceSecili : styles.ilceYazi}>
                       {item}
                     </Text>
@@ -438,26 +498,26 @@ const styles = StyleSheet.create({
   ekran: { flex: 1, backgroundColor: '#f2f4f7' },
 
   // Üst kısım
+  // paddingTop yok: telefonun saat çubuğuna göre ekranda hesaplanıyor (kenar.top)
   ust: {
     backgroundColor: '#0b5cab',
-    paddingTop: UST_BOSLUK + 8,
     paddingHorizontal: 16,
     paddingBottom: 12,
   },
-  baslik: { color: '#fff', fontSize: 22, fontWeight: 'bold', marginBottom: 12 },
+  baslik: { color: '#fff', fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
   ilceButonu: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     backgroundColor: '#fff',
     borderRadius: 8,
-    paddingVertical: 12,
+    paddingVertical: 11,
     paddingHorizontal: 14,
   },
   ilceButonuYazi: { fontSize: 16, color: '#1a1a1a' },
-  guncelleme: { color: '#dbe8f6', fontSize: 13, marginTop: 10 },
+  guncelleme: { color: '#dbe8f6', fontSize: 13, marginTop: 8 },
   sekmeler: {
     flexDirection: 'row',
-    marginTop: 12,
+    marginTop: 10,
     backgroundColor: '#094c8f',
     borderRadius: 8,
     padding: 3,
@@ -473,6 +533,8 @@ const styles = StyleSheet.create({
   durumYok: { backgroundColor: '#e6f4ea' },
   durumVarYazi: { fontSize: 15, fontWeight: 'bold', color: '#8a3c00' },
   durumYokYazi: { fontSize: 15, fontWeight: 'bold', color: '#1d6b38' },
+  eskiVeriSatiri: { backgroundColor: '#e4e7ec', paddingVertical: 10, paddingHorizontal: 16 },
+  eskiVeriYazi: { fontSize: 14, lineHeight: 19, color: '#344054' },
 
   // Liste ve kartlar
   liste: { padding: 16, paddingBottom: 40, flexGrow: 1 },
