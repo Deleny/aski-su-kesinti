@@ -99,6 +99,12 @@ function zamanDurumu(kesinti) {
   return { metin: 'Tahmini bitiş saati geçti', gecikti: true };
 }
 
+// En yeni kesinti en üstte. ASKİ'nin sayfadaki sırası karışık olduğu için kendimiz
+// sıralıyoruz; tarihler "2026-12-05T09:40:00" biçiminde, metin olarak sıralamak yeterli.
+function yeniyeGoreSirala(liste) {
+  return [...liste].sort((a, b) => b.ariza_tarihi.localeCompare(a.ariza_tarihi));
+}
+
 // Detay metni bundan uzunsa ilk 2 satırı gösterip gerisini katlıyoruz
 const DETAY_KISA_SINIR = 120;
 
@@ -110,7 +116,7 @@ const DETAY_KISA_SINIR = 120;
 function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
   const [detayAcik, setDetayAcik] = useState(false);
   const durum = gecmis ? null : zamanDurumu(kesinti);
-  const ustSatirVar = ilceGoster || yeni;
+  const ustSatirVar = ilceGoster || yeni || gecmis;
   const detayUzun = kesinti.detay.length > DETAY_KISA_SINIR;
   return (
     <View style={styles.kart}>
@@ -118,6 +124,7 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
         <View style={styles.kartUst}>
           {ilceGoster && <Text style={styles.kartIlce}>{kesinti.ilce}</Text>}
           {yeni && <Text style={styles.yeniEtiketi}>YENİ</Text>}
+          {gecmis && <Text style={styles.bittiEtiketi}>Bitti</Text>}
         </View>
       )}
 
@@ -137,7 +144,7 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
           <Text style={styles.saat}>{tarihYaz(kesinti.ariza_tarihi)}</Text>
         </View>
         <View style={styles.saatKutusu}>
-          <Text style={styles.etiket}>Tahmini tamir</Text>
+          <Text style={styles.etiket}>{gecmis ? 'Bitiş (tahmini)' : 'Tahmini tamir'}</Text>
           <Text style={styles.saat}>{tarihYaz(kesinti.tamir_tarihi)}</Text>
         </View>
       </View>
@@ -183,9 +190,9 @@ export default function App() {
       if (!yanit.ok) throw new Error('HTTP ' + yanit.status);
       const veri = await yanit.json();
       if (!Array.isArray(veri.kesintiler)) throw new Error('Beklenmeyen veri');
-      setKesintiler(veri.kesintiler);
+      setKesintiler(yeniyeGoreSirala(veri.kesintiler));
       // Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
-      setGecmis(Array.isArray(veri.gecmis) ? veri.gecmis : []);
+      setGecmis(yeniyeGoreSirala(Array.isArray(veri.gecmis) ? veri.gecmis : []));
       setGuncelleme(veri.guncelleme);
       setHata(false);
       await yenileriIsaretle(veri.kesintiler);
@@ -253,6 +260,13 @@ export default function App() {
   }
   const suAnkiler = ilceyeGore(kesintiler);
   const bitenler = ilceyeGore(gecmis);
+
+  // İlçe listesinde her ilçenin yanında gösterilecek güncel kesinti sayısı
+  function ilceKesintiSayisi(ilce) {
+    return ilce === 'Tümü'
+      ? kesintiler.length
+      : kesintiler.filter((kesinti) => kesinti.ilce === ilce).length;
+  }
   const gosterilenler = sekme === 'simdi' ? suAnkiler : bitenler;
 
   // Sekmelerin üstündeki tek satırlık cevap: seçili ilçede şu an kesinti var mı?
@@ -387,18 +401,31 @@ export default function App() {
         {/* Karartılmış arka plan; boş yere dokununca pencere kapanır */}
         <Pressable style={styles.modalArka} onPress={() => setModalAcik(false)}>
           <View style={styles.modalKutu}>
-            <Text style={styles.modalBaslik}>İlçe seç</Text>
+            <View style={styles.modalUst}>
+              <Text style={styles.modalBaslik}>İlçe seç</Text>
+              {/* iPhone'da geri tuşu yok; pencereden çıkışı görünür yapıyoruz */}
+              <Pressable onPress={() => setModalAcik(false)} hitSlop={10}>
+                <Text style={styles.kapatYazi}>Kapat</Text>
+              </Pressable>
+            </View>
             <FlatList
               data={ILCELER}
               keyExtractor={(ilce) => ilce}
-              renderItem={({ item }) => (
-                <Pressable style={styles.ilceSatiri} onPress={() => ilceSec(item)}>
-                  <Text style={item === secilenIlce ? styles.ilceSecili : styles.ilceYazi}>
-                    {item}
-                  </Text>
-                  {item === secilenIlce && <Text style={styles.ilceSecili}>✓</Text>}
-                </Pressable>
-              )}
+              renderItem={({ item }) => {
+                const sayi = ilceKesintiSayisi(item);
+                return (
+                  <Pressable style={styles.ilceSatiri} onPress={() => ilceSec(item)}>
+                    <Text style={item === secilenIlce ? styles.ilceSecili : styles.ilceYazi}>
+                      {item}
+                    </Text>
+                    <View style={styles.ilceSag}>
+                      {/* Hangi ilçede kesinti olduğu seçmeden görünsün */}
+                      {sayi > 0 && <Text style={styles.ilceSayi}>{sayi} kesinti</Text>}
+                      {item === secilenIlce && <Text style={styles.ilceSecili}>✓</Text>}
+                    </View>
+                  </Pressable>
+                );
+              }}
             />
           </View>
         </Pressable>
@@ -459,10 +486,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#e1e5ea',
   },
-  kartUst: { flexDirection: 'row', alignItems: 'center' },
+  kartUst: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
   kartIlce: { fontSize: 20, fontWeight: 'bold', color: '#0b5cab' },
   yeniEtiketi: {
-    marginLeft: 8,
     backgroundColor: '#d92d20',
     color: '#fff',
     fontSize: 12,
@@ -471,6 +497,17 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: 4,
     overflow: 'hidden', // iOS'ta köşe yuvarlaması yazıda da görünsün diye
+  },
+  // "YENİ" ile aynı biçim, gri: biten kesintiyi süren kesintiden ayırır
+  bittiEtiketi: {
+    backgroundColor: '#e4e7ec',
+    color: '#344054',
+    fontSize: 12,
+    fontWeight: 'bold',
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 4,
+    overflow: 'hidden',
   },
   kartKaynak: { fontSize: 14, color: '#5b6470', marginTop: 4 },
   etkilenen: { fontSize: 17, lineHeight: 23, fontWeight: '600', color: '#1a1a1a' },
@@ -505,7 +542,16 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   modalKutu: { backgroundColor: '#fff', borderRadius: 12, maxHeight: '75%', paddingVertical: 8 },
+  modalUst: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingRight: 16,
+  },
   modalBaslik: { fontSize: 18, fontWeight: 'bold', paddingHorizontal: 16, paddingVertical: 10 },
+  kapatYazi: { fontSize: 16, fontWeight: '600', color: '#0b5cab' },
+  ilceSag: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  ilceSayi: { fontSize: 14, fontWeight: '600', color: '#8a3c00' },
   ilceSatiri: {
     flexDirection: 'row',
     justifyContent: 'space-between',

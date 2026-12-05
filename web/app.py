@@ -97,6 +97,8 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
     with st.container(border=True):
         if ilce_goster:
             st.markdown(f"#### {kesinti['ilce']}")
+        if gecmis:
+            st.markdown(":gray-badge[Bitti]")  # biten kesintiyi süren kesintiden ayırır
 
         # Kartın asıl bilgisi: hangi mahalleler etkileniyor
         st.caption("Etkilenen yerler")
@@ -110,8 +112,9 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
 
         # İki satır; sonundaki iki boşluk + \n Markdown'da satır atlatır.
         # (Sütun kullanmadık: telefonda Streamlit sütunları alt alta dizip yer kaplıyor.)
+        bitis_etiketi = "Bitiş (tahmini)" if gecmis else "Tahmini tamir"
         st.markdown(f"**Arıza:** {tarih_yaz(kesinti['ariza_tarihi'])}  \n"
-                    f"**Tahmini tamir:** {tarih_yaz(kesinti['tamir_tarihi'])}")
+                    f"**{bitis_etiketi}:** {tarih_yaz(kesinti['tamir_tarihi'])}")
 
         # ASKİ'nin açıklaması çoğu zaman kalıp cümleler; kapalı bir kutuda duruyor
         with st.expander("Detay"):
@@ -149,8 +152,23 @@ kayitli_ilce = st.query_params.get("ilce", "Tümü")
 if kayitli_ilce not in ILCELER:
     kayitli_ilce = "Tümü"
 
+def ilce_kesinti_sayisi(ad):
+    """İlçe listesinde adın yanında gösterilecek güncel kesinti sayısı."""
+    if ad == "Tümü":
+        return len(veri["kesintiler"])
+    return len([kesinti for kesinti in veri["kesintiler"] if kesinti["ilce"] == ad])
+
+
+def ilce_etiketi(ad):
+    """'YENİMAHALLE' -> 'YENİMAHALLE (2)'; kesinti yoksa sadece ad.
+    Böylece hangi ilçede kesinti olduğu seçmeden görünür."""
+    sayi = ilce_kesinti_sayisi(ad)
+    return f"{ad} ({sayi})" if sayi else ad
+
+
 sol, sag = st.columns([3, 1], vertical_alignment="bottom")
-ilce = sol.selectbox("İlçe", ILCELER, index=ILCELER.index(kayitli_ilce))
+ilce = sol.selectbox("İlçe", ILCELER, index=ILCELER.index(kayitli_ilce),
+                     format_func=ilce_etiketi, placeholder="İlçe seç")
 st.query_params["ilce"] = ilce
 if sag.button("Yenile", use_container_width=True):
     st.cache_data.clear()  # 5 dakikayı beklemeden GitHub'dan yeniden indir
@@ -172,9 +190,15 @@ def ilceye_gore(liste):
     return [kesinti for kesinti in liste if kesinti["ilce"] == ilce]
 
 
-su_anki = ilceye_gore(veri["kesintiler"])
+def yeniye_gore_sirala(liste):
+    """En yeni kesinti en üstte. ASKİ'nin sayfadaki sırası karışık; tarihler
+    '2026-12-05T09:40:00' biçiminde olduğu için metin olarak sıralamak yeterli."""
+    return sorted(liste, key=lambda kesinti: kesinti["ariza_tarihi"], reverse=True)
+
+
+su_anki = yeniye_gore_sirala(ilceye_gore(veri["kesintiler"]))
 # Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
-biten = ilceye_gore(veri.get("gecmis", []))
+biten = yeniye_gore_sirala(ilceye_gore(veri.get("gecmis", [])))
 
 # --- Tek satırlık cevap: seçili ilçede şu an kesinti var mı? ---
 # ("ilçesinde" dedik; "MAMAK'ta / ÇANKAYA'da" gibi ek, ilçeye göre değişirdi.)
