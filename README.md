@@ -30,7 +30,7 @@ Sunucu yok, API yok: GitHub hem zamanlayıcı hem de dosya sunucusu görevini g�
 | `kesintiler.db` | Tek tablo (`kesintiler`). Sayfadan kalkan kesinti silinmez, `aktif = 0` olur. |
 | `kesintiler.json` | `{"guncelleme": "...", "kesintiler": [...], "gecmis": [...]}`. `gecmis`, veritabanındaki son 30 günün biten kesintileri. |
 | `.github/workflows/scrape.yml` | Scraper'ı çalıştırır, değişiklik varsa commit edip push eder. |
-| `mobile/App.js` | Uygulamanın tamamı: seçili ilçe için "şu an kesinti var/yok" satırı, kalan süre, "Şu an / Geçmiş" sekmeleri, "YENİ" ve "Bitti" etiketleri, katlanan detay, internet yokken son indirilen liste. JSON adresi dosyanın en üstünde. Ek paketler: `async-storage` (telefonda kayıt) ve `react-native-safe-area-context` (çentikli ekranlarda üst boşluk). |
+| `mobile/App.js` | Uygulamanın tamamı: seçili ilçe için "şu an kesinti var/yok" satırı, kalan süre, "Şu an / Geçmiş" sekmeleri, "YENİ" ve "Bitti" etiketleri, katlanan detay, internet yokken son indirilen liste. JSON adresi dosyanın en üstünde. Ek paketler: `async-storage` (telefonda kayıt), `react-native-safe-area-context` (çentikli ekranlarda üst boşluk) ve `@expo/vector-icons` (ok ve tik ikonları). |
 | `web/app.py` | Web sayfası (Streamlit): mobil uygulamadakiyle aynı durum satırı, kalan süre, sekmeler ve etiketler; geçmiş 10'ar 10'ar açılır. Seçilen ilçe adres çubuğunda (`?ilce=MAMAK`) tutulur. |
 | `web/requirements.txt` | Web sayfasının paketleri. Kökteki `requirements.txt`'den ayrı, böylece bot her çalışmada Streamlit kurmaz. |
 | `.streamlit/config.toml` | Web sayfasının renkleri. Streamlit Cloud bu dosyanın kökte olmasını istiyor. |

@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+// Expo'nun hazır ikon seti (Expo Go'da zaten var)
+import { Ionicons } from '@expo/vector-icons';
 
 // Kesinti listesinin okunduğu adres (GitHub'daki repodan gelir)
 const JSON_ADRESI =
@@ -385,7 +387,7 @@ function AnaEkran() {
         <Text style={styles.baslik} accessibilityRole="header">
           ASKİ Su Kesintileri
         </Text>
-        {/* Ekran okuyucu "aşağı üçgen" okumasın diye etiketi biz veriyoruz */}
+        {/* Ekran okuyucu ikonu okumasın diye etiketi biz veriyoruz */}
         <Pressable
           style={styles.ilceButonu}
           onPress={() => setModalAcik(true)}
@@ -393,7 +395,7 @@ function AnaEkran() {
           accessibilityLabel={`İlçe seç. Seçili: ${secilenIlce}`}
         >
           <Text style={styles.ilceButonuYazi}>İlçe: {secilenIlce}</Text>
-          <Text style={styles.ilceButonuYazi}>▼</Text>
+          <Ionicons name="chevron-down" size={20} color="#5b6470" />
         </Pressable>
         <Text style={styles.guncelleme}>
           {guncelleme
@@ -481,7 +483,9 @@ function AnaEkran() {
                     <View style={styles.ilceSag}>
                       {/* Hangi ilçede kesinti olduğu seçmeden görünsün */}
                       {sayi > 0 && <Text style={styles.ilceSayi}>{sayi} kesinti</Text>}
-                      {item === secilenIlce && <Text style={styles.ilceSecili}>✓</Text>}
+                      {item === secilenIlce && (
+                        <Ionicons name="checkmark" size={20} color="#0b5cab" />
+                      )}
                     </View>
                   </Pressable>
                 );
@@ -508,6 +512,7 @@ const styles = StyleSheet.create({
   ilceButonu: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     backgroundColor: '#fff',
     borderRadius: 8,
     paddingVertical: 11,
