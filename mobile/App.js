@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Linking,
   Modal,
   Platform,
   Pressable,
@@ -15,6 +16,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Kesinti listesinin okunduğu adres (GitHub'daki repodan gelir)
 const JSON_ADRESI =
   'https://raw.githubusercontent.com/Deleny/aski-su-kesinti/main/kesintiler.json';
+
+// ASKİ'nin resmî kesinti sayfası (verinin geldiği yer)
+const ASKI_ADRESI = 'https://www.aski.gov.tr/tr/Kesinti.aspx';
 
 // Seçilen ilçenin telefonda saklandığı anahtar
 const ILCE_ANAHTARI = 'secilenIlce';
@@ -47,8 +51,58 @@ function tarihYaz(iso) {
   return `${gun}.${ay}.${yil} ${saat.slice(0, 5)}`;
 }
 
+// Türkiye saati UTC+3 (yaz saati uygulaması yok). JSON'daki kesinti saatlerinde
+// saat dilimi yazmıyor; telefonun saat diliminden bağımsız olsun diye farkı biz ekliyoruz.
+const TURKIYE_FARKI_MS = 3 * 60 * 60 * 1000;
+
+// "2026-11-15T12:40:00" (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi sayı.
+function dakikaSonra(iso) {
+  const zaman = Date.parse(iso + 'Z') - TURKIYE_FARKI_MS;
+  return Math.round((zaman - Date.now()) / 60000);
+}
+
+// 45 -> "45 dk", 135 -> "2 saat 15 dk", 3000 -> "2 gün"
+function sureYaz(dakika) {
+  if (dakika < 60) return `${dakika} dk`;
+  if (dakika < 24 * 60) {
+    const saat = Math.floor(dakika / 60);
+    const kalanDakika = dakika % 60;
+    return kalanDakika ? `${saat} saat ${kalanDakika} dk` : `${saat} saat`;
+  }
+  return `${Math.floor(dakika / (24 * 60))} gün`;
+}
+
+// "2026-12-05T13:40:45+03:00" -> "3 saat önce" (bu tarihte saat dilimi yazıyor)
+function neZamanOnce(iso) {
+  const dakika = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  return dakika < 1 ? 'az önce' : `${sureYaz(dakika)} önce`;
+}
+
+// Kesinti başladı mı? (ASKİ planlı kesintileri saatinden önce de yayınlıyor)
+function basladiMi(kesinti) {
+  return dakikaSonra(kesinti.ariza_tarihi) <= 0;
+}
+
+// Süren ya da planlanan bir kesintinin şu anki durumu, tek cümle.
+// "gecikti": tahmini bitiş saati geçtiği hâlde kesinti hâlâ listede.
+function zamanDurumu(kesinti) {
+  if (!basladiMi(kesinti)) {
+    return { metin: `${sureYaz(dakikaSonra(kesinti.ariza_tarihi))} sonra başlayacak`, gecikti: false };
+  }
+  if (!kesinti.tamir_tarihi) {
+    return { metin: 'Sürüyor, bitiş saati belirtilmemiş', gecikti: false };
+  }
+  const bitis = dakikaSonra(kesinti.tamir_tarihi);
+  if (bitis > 0) {
+    return { metin: `Sürüyor, tahmini bitiş ${sureYaz(bitis)} sonra`, gecikti: false };
+  }
+  return { metin: 'Tahmini bitiş saati geçti', gecikti: true };
+}
+
 // Tek bir kesintiyi gösteren kart. "yeni" doğruysa ilçe adının yanında etiket çıkar.
-function KesintiKarti({ kesinti, yeni }) {
+// "gecmis" doğruysa (biten kesinti) zaman durumu satırı gösterilmez.
+function KesintiKarti({ kesinti, yeni, gecmis }) {
+  const durum = gecmis ? null : zamanDurumu(kesinti);
   return (
     <View style={styles.kart}>
       <View style={styles.kartUst}>
@@ -56,6 +110,11 @@ function KesintiKarti({ kesinti, yeni }) {
         {yeni && <Text style={styles.yeniEtiketi}>YENİ</Text>}
       </View>
       <Text style={styles.kartKaynak}>{kesinti.kaynak}</Text>
+      {durum && (
+        <Text style={[styles.zamanDurumu, durum.gecikti && styles.zamanDurumuGecikti]}>
+          {durum.metin}
+        </Text>
+      )}
 
       <View style={styles.saatSatiri}>
         <View style={styles.saatKutusu}>
@@ -170,11 +229,21 @@ export default function App() {
   const bitenler = ilceyeGore(gecmis);
   const gosterilenler = sekme === 'simdi' ? suAnkiler : bitenler;
 
-  // Boş listede gösterilecek mesaj
-  let bosMesaj;
-  if (sekme === 'simdi') {
-    bosMesaj = secilenIlce === 'Tümü' ? 'Şu an kesinti yok' : 'Bu ilçede kesinti yok';
-  } else {
+  // Sekmelerin üstündeki tek satırlık cevap: seçili ilçede şu an kesinti var mı?
+  // ("ilçesinde" dedik; "MAMAK'ta / ÇANKAYA'da" gibi ek, ilçeye göre değişirdi.)
+  const baslamisSayisi = suAnkiler.filter(basladiMi).length;
+  const planliSayisi = suAnkiler.length - baslamisSayisi;
+  const yer = secilenIlce === 'Tümü' ? 'Ankara genelinde' : `${secilenIlce} ilçesinde`;
+  let durumMetni =
+    baslamisSayisi > 0
+      ? `${yer} şu an ${baslamisSayisi} su kesintisi var`
+      : `${yer} şu an su kesintisi yok`;
+  if (planliSayisi > 0) durumMetni += `, ${planliSayisi} kesinti planlandı`;
+
+  // Boş listede gösterilecek mesaj. "Şu an" sekmesinde cevap zaten yukarıdaki
+  // durum satırında yazdığı için burada tekrar etmiyoruz.
+  let bosMesaj = null;
+  if (sekme === 'gecmis') {
     bosMesaj =
       secilenIlce === 'Tümü'
         ? 'Son 30 günde biten kesinti yok'
@@ -209,6 +278,7 @@ export default function App() {
           <KesintiKarti
             kesinti={item}
             yeni={sekme === 'simdi' && yeniIdler.includes(item.id)}
+            gecmis={sekme === 'gecmis'}
           />
         )}
         contentContainerStyle={styles.liste}
@@ -216,9 +286,21 @@ export default function App() {
         onRefresh={yenile}
         ListEmptyComponent={
           <View style={styles.orta}>
-            <Text style={styles.ortaBaslik}>{bosMesaj}</Text>
+            {bosMesaj && <Text style={styles.ortaBaslik}>{bosMesaj}</Text>}
             <Text style={styles.ortaMetin}>Yenilemek için aşağı çek.</Text>
           </View>
+        }
+        ListFooterComponent={
+          <Text style={styles.altNot}>
+            Veriler ASKİ'nin sitesinden otomatik alınır ve birkaç saat gecikebilir.{' '}
+            <Text
+              style={styles.link}
+              accessibilityRole="link"
+              onPress={() => Linking.openURL(ASKI_ADRESI)}
+            >
+              Güncel resmî liste: aski.gov.tr
+            </Text>
+          </Text>
         }
       />
     );
@@ -236,7 +318,9 @@ export default function App() {
           <Text style={styles.ilceButonuYazi}>▼</Text>
         </Pressable>
         <Text style={styles.guncelleme}>
-          Liste son değişti: {guncelleme ? tarihYaz(guncelleme) : '-'}
+          {guncelleme
+            ? `Liste son değişti: ${neZamanOnce(guncelleme)} (${tarihYaz(guncelleme)})`
+            : 'Liste son değişti: -'}
         </Text>
 
         {/* Şu an / Geçmiş seçimi; parantez içinde seçili ilçedeki sayı */}
@@ -259,6 +343,15 @@ export default function App() {
           </Pressable>
         </View>
       </View>
+
+      {/* Seçili ilçenin durumu: turuncu = kesinti var, yeşil = yok */}
+      {!yukleniyor && !hata && (
+        <View style={[styles.durumSatiri, baslamisSayisi > 0 ? styles.durumVar : styles.durumYok]}>
+          <Text style={baslamisSayisi > 0 ? styles.durumVarYazi : styles.durumYokYazi}>
+            {durumMetni}
+          </Text>
+        </View>
+      )}
 
       {icerik}
 
@@ -320,8 +413,17 @@ const styles = StyleSheet.create({
   sekmeYazi: { color: '#dbe8f6', fontSize: 15 },
   sekmeYaziSecili: { color: '#0b5cab', fontSize: 15, fontWeight: 'bold' },
 
+  // Durum satırı (başlığın hemen altı)
+  durumSatiri: { paddingVertical: 12, paddingHorizontal: 16 },
+  durumVar: { backgroundColor: '#fff1e0' },
+  durumYok: { backgroundColor: '#e6f4ea' },
+  durumVarYazi: { fontSize: 15, fontWeight: 'bold', color: '#8a3c00' },
+  durumYokYazi: { fontSize: 15, fontWeight: 'bold', color: '#1d6b38' },
+
   // Liste ve kartlar
   liste: { padding: 16, paddingBottom: 40, flexGrow: 1 },
+  altNot: { fontSize: 13, lineHeight: 19, color: '#5b6470', marginTop: 8 },
+  link: { color: '#0b5cab', textDecorationLine: 'underline' },
   kart: {
     backgroundColor: '#fff',
     borderRadius: 10,
@@ -344,6 +446,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden', // iOS'ta köşe yuvarlaması yazıda da görünsün diye
   },
   kartKaynak: { fontSize: 14, color: '#5b6470', marginTop: 2 },
+  zamanDurumu: { fontSize: 15, fontWeight: '600', color: '#0b5cab', marginTop: 10 },
+  zamanDurumuGecikti: { color: '#a63d00' },
   saatSatiri: { flexDirection: 'row', marginTop: 4 },
   saatKutusu: { flex: 1 },
   etiket: { fontSize: 12, color: '#5b6470', marginTop: 12, marginBottom: 2 },

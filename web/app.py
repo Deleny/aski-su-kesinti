@@ -1,11 +1,16 @@
 # ASKİ su kesintilerinin web sayfası (Streamlit).
 # Mobil uygulamayla aynı kesintiler.json dosyasını GitHub'dan okur.
 # Çalıştırmak için: .\venv\Scripts\streamlit.exe run web\app.py
+from datetime import datetime, timedelta, timezone
+
 import requests
 import streamlit as st
 
 # Bot bu dosyayı GitHub'da güncelliyor (mobil uygulamadaki adresle aynı)
 JSON_ADRESI = "https://raw.githubusercontent.com/Deleny/aski-su-kesinti/main/kesintiler.json"
+
+# Streamlit Cloud'un sunucusu UTC saatiyle çalışıyor; hesapları Türkiye saatiyle yapıyoruz
+TURKIYE_SAATI = timezone(timedelta(hours=3))
 
 # "Tümü" ve Ankara'nın 25 ilçesi; scraper'ın yazdığı adlarla birebir aynı
 ILCELER = [
@@ -20,10 +25,11 @@ ILCELER = [
 
 @st.cache_data(ttl=300)  # 5 dakika boyunca tekrar indirmeden aynı veriyi kullan
 def veriyi_getir():
-    """kesintiler.json dosyasını indirir. Sorun olursa hata fırlatır."""
+    """kesintiler.json dosyasını ve indirildiği saati döndürür. Sorun olursa hata fırlatır."""
     yanit = requests.get(JSON_ADRESI, timeout=20)
     yanit.raise_for_status()
-    return yanit.json()
+    # İndirme saati sayfada "Son kontrol" olarak görünür
+    return yanit.json(), datetime.now(TURKIYE_SAATI).strftime("%H:%M")
 
 
 def tarih_yaz(iso):
@@ -35,6 +41,46 @@ def tarih_yaz(iso):
     return f"{gun}.{ay}.{yil} {saat[:5]}"
 
 
+def dakika_sonra(iso):
+    """'2026-11-15T12:40:00' (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi."""
+    hedef = datetime.fromisoformat(iso).replace(tzinfo=TURKIYE_SAATI)
+    return round((hedef - datetime.now(TURKIYE_SAATI)).total_seconds() / 60)
+
+
+def sure_yaz(dakika):
+    """45 -> '45 dk', 135 -> '2 saat 15 dk', 3000 -> '2 gün' (mobil uygulamadaki gibi)."""
+    if dakika < 60:
+        return f"{dakika} dk"
+    if dakika < 24 * 60:
+        saat, kalan_dakika = divmod(dakika, 60)
+        return f"{saat} saat {kalan_dakika} dk" if kalan_dakika else f"{saat} saat"
+    return f"{dakika // (24 * 60)} gün"
+
+
+def ne_zaman_once(iso):
+    """'2026-12-05T13:40:45+03:00' -> '3 saat önce' (bu tarihte saat dilimi yazıyor)."""
+    dakika = round((datetime.now(TURKIYE_SAATI) - datetime.fromisoformat(iso)).total_seconds() / 60)
+    return "az önce" if dakika < 1 else f"{sure_yaz(dakika)} önce"
+
+
+def basladi_mi(kesinti):
+    """ASKİ planlı kesintileri saatinden önce de yayınlıyor; başladı mı?"""
+    return dakika_sonra(kesinti["ariza_tarihi"]) <= 0
+
+
+def zaman_durumu(kesinti):
+    """Süren ya da planlanan bir kesintinin durumunu tek cümleyle döndürür.
+    İkinci değer True ise tahmini bitiş saati geçtiği hâlde kesinti hâlâ listede."""
+    if not basladi_mi(kesinti):
+        return f"{sure_yaz(dakika_sonra(kesinti['ariza_tarihi']))} sonra başlayacak", False
+    if not kesinti["tamir_tarihi"]:
+        return "Sürüyor, bitiş saati belirtilmemiş", False
+    bitis = dakika_sonra(kesinti["tamir_tarihi"])
+    if bitis > 0:
+        return f"Sürüyor, tahmini bitiş {sure_yaz(bitis)} sonra", False
+    return "Tahmini bitiş saati geçti", True
+
+
 def duz_metin(metin):
     """ASKİ'nin metnindeki *, _, $ gibi işaretler Streamlit'te biçim
     (kalın yazı, formül vb.) sanılmasın diye önlerine ters bölü koyar."""
@@ -43,11 +89,17 @@ def duz_metin(metin):
     return metin
 
 
-def kesinti_karti(kesinti):
-    """Tek bir kesintiyi çerçeveli bir kutu içinde gösterir."""
+def kesinti_karti(kesinti, gecmis=False):
+    """Tek bir kesintiyi çerçeveli bir kutu içinde gösterir.
+    gecmis=True ise (biten kesinti) zaman durumu satırı gösterilmez."""
     with st.container(border=True):
         st.markdown(f"#### {kesinti['ilce']}")
         st.caption(duz_metin(kesinti["kaynak"]))
+
+        if not gecmis:
+            metin, gecikti = zaman_durumu(kesinti)
+            # Gecikme kırmızıyla, diğer durumlar mavi kalın yazıyla
+            st.markdown(f":red[**{metin}**]" if gecikti else f":blue[**{metin}**]")
 
         # İki satır; sonundaki iki boşluk + \n Markdown'da satır atlatır.
         # (Sütun kullanmadık: telefonda Streamlit sütunları alt alta dizip yer kaplıyor.)
@@ -60,12 +112,13 @@ def kesinti_karti(kesinti):
         st.markdown(duz_metin(kesinti["detay"]))
 
 
-def liste_goster(kesintiler, bos_mesaj):
-    """Kesinti listesini ya da liste boşsa bilgi mesajını gösterir."""
-    if not kesintiler:
+def liste_goster(kesintiler, bos_mesaj, gecmis=False):
+    """Kesinti listesini ya da liste boşsa bilgi mesajını gösterir.
+    bos_mesaj None ise boş listede hiçbir şey yazılmaz."""
+    if not kesintiler and bos_mesaj:
         st.info(bos_mesaj)
     for kesinti in kesintiler:
-        kesinti_karti(kesinti)
+        kesinti_karti(kesinti, gecmis)
 
 
 st.set_page_config(page_title="ASKİ Su Kesintileri", page_icon="💧")
@@ -75,7 +128,7 @@ st.title("ASKİ Su Kesintileri")
 
 # --- Veriyi indir; olmazsa hata mesajı ve tekrar dene butonu ---
 try:
-    veri = veriyi_getir()
+    veri, son_kontrol = veriyi_getir()
 except (requests.RequestException, ValueError):
     st.error("Veriler alınamadı. İnternet bağlantını kontrol edip tekrar dene.")
     if st.button("Tekrar dene"):
@@ -95,9 +148,15 @@ ilce = sol.selectbox("İlçe", ILCELER, index=ILCELER.index(kayitli_ilce))
 st.query_params["ilce"] = ilce
 if sag.button("Yenile", use_container_width=True):
     st.cache_data.clear()  # 5 dakikayı beklemeden GitHub'dan yeniden indir
+    st.session_state["yenilendi"] = True  # sayfa yeniden çizilince bildirim çıksın
     st.rerun()
+if st.session_state.pop("yenilendi", False):
+    st.toast("Liste yenilendi")
 
-st.caption(f"Liste son değişti: {tarih_yaz(veri.get('guncelleme'))}")
+guncelleme = veri.get("guncelleme")
+if guncelleme:
+    st.caption(f"Liste son değişti: {ne_zaman_once(guncelleme)} ({tarih_yaz(guncelleme)}) · "
+               f"Son kontrol: {son_kontrol}")
 
 
 def ilceye_gore(liste):
@@ -111,13 +170,31 @@ su_anki = ilceye_gore(veri["kesintiler"])
 # Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
 biten = ilceye_gore(veri.get("gecmis", []))
 
+# --- Tek satırlık cevap: seçili ilçede şu an kesinti var mı? ---
+# ("ilçesinde" dedik; "MAMAK'ta / ÇANKAYA'da" gibi ek, ilçeye göre değişirdi.)
+baslamis_sayisi = len([kesinti for kesinti in su_anki if basladi_mi(kesinti)])
+planli_sayisi = len(su_anki) - baslamis_sayisi
+yer = "Ankara genelinde" if ilce == "Tümü" else f"{ilce} ilçesinde"
+if baslamis_sayisi > 0:
+    durum_metni = f"{yer} şu an {baslamis_sayisi} su kesintisi var"
+else:
+    durum_metni = f"{yer} şu an su kesintisi yok"
+if planli_sayisi > 0:
+    durum_metni += f", {planli_sayisi} kesinti planlandı"
+# Turuncu kutu = kesinti var, yeşil kutu = yok
+if baslamis_sayisi > 0:
+    st.warning(durum_metni)
+else:
+    st.success(durum_metni)
+
 # --- Şu an / Geçmiş sekmeleri ---
 sekme_simdi, sekme_gecmis = st.tabs([f"Şu an ({len(su_anki)})", f"Geçmiş ({len(biten)})"])
 with sekme_simdi:
-    liste_goster(su_anki, "Şu an kesinti yok." if ilce == "Tümü" else "Bu ilçede kesinti yok.")
+    # Boşsa bir şey yazmıyoruz: cevap zaten yukarıdaki kutuda
+    liste_goster(su_anki, None)
 with sekme_gecmis:
     liste_goster(biten, "Son 30 günde biten kesinti yok." if ilce == "Tümü"
-                 else "Bu ilçede son 30 günde biten kesinti yok.")
+                 else "Bu ilçede son 30 günde biten kesinti yok.", gecmis=True)
 
 st.caption("Veriler ASKİ'nin sitesinden otomatik alınıyor ve gecikmeli olabilir. "
            "Güncel resmî bilgi için: [aski.gov.tr](https://www.aski.gov.tr/tr/Kesinti.aspx)")
