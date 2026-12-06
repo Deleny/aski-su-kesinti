@@ -1,15 +1,17 @@
 {
-  "guncelleme": "2026-12-06T13:55:43+03:00",
+  "guncelleme": "2026-12-06T22:08:36+03:00",
   "kesintiler": [
     {
-      "id": "fa8127b422e3ef3c",
-      "ilce": "YENİMAHALLE",
+      "id": "3df99e2d1ed28af8",
+      "ilce": "KEÇİÖREN",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-06T01:30:00",
-      "tamir_tarihi": "2026-12-06T15:00:00",
-      "detay": "Emniyet mahallesi Kazım Karabekir Caddesi, Tandoğan Orduevi karşısında, kaldırım içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "Dögol Caddesi, Gazi Üniversitesi ve civarı."
-    },
+      "ariza_tarihi": "2026-12-06T19:50:00",
+      "tamir_tarihi": "2026-12-06T23:55:00",
+      "detay": "Gümüşdere mahallesi 1.sokakta bulunan Kara kuvvetleri lojistik Komutanlığı içerisinde Q 100 lük şebeke hattında meydana gelen arızadan dolayı tamiratını yapmak için su kesintisi yapılmaktadır verdiğimiz rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Gümüşdere mahallesi"
+    }
+  ],
+  "gecmis": [
     {
       "id": "e2794cb004738bf1",
       "ilce": "SİNCAN",
@@ -18,6 +20,15 @@
       "tamir_tarihi": "2026-12-06T16:00:00",
       "detay": "Hisarlıkaya Mahallesi Kümeevleri içerisinde Ø63 lük PVC ana iletim hattındaki arıza nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "Hisarlıkaya Mahallesi Tamamı"
+    },
+    {
+      "id": "f8c76eae9e9b736c",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-06T12:20:00",
+      "tamir_tarihi": "2026-12-06T16:00:00",
+      "detay": "İvedik OSB Mahallesi 1475 cadde içerisinde bulunan 100'lük PE borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "İvedik osb Mahallesi tamamı"
     },
     {
       "id": "7bbf3f247adc9398",
@@ -29,16 +40,14 @@
       "etkilenen_yerler": "Karşıyaka Mahallesi ve civarı."
     },
     {
-      "id": "f8c76eae9e9b736c",
+      "id": "fa8127b422e3ef3c",
       "ilce": "YENİMAHALLE",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-06T12:20:00",
-      "tamir_tarihi": "2026-12-06T16:00:00",
-      "detay": "İvedik OSB Mahallesi 1475 cadde içerisinde bulunan 100'lük PE borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "İvedik osb Mahallesi tamamı"
-    }
-  ],
-  "gecmis": [
+      "ariza_tarihi": "2026-12-06T01:30:00",
+      "tamir_tarihi": "2026-12-06T15:00:00",
+      "detay": "Emniyet mahallesi Kazım Karabekir Caddesi, Tandoğan Orduevi karşısında, kaldırım içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Dögol Caddesi, Gazi Üniversitesi ve civarı."
+    },
     {
       "id": "b9fd91ee419a0a94",
       "ilce": "ÇANKAYA",
