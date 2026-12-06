@@ -1,15 +1,6 @@
 {
-  "guncelleme": "2026-12-06T05:40:27+03:00",
+  "guncelleme": "2026-12-06T13:55:43+03:00",
   "kesintiler": [
-    {
-      "id": "6e1abdc1f72c40f6",
-      "ilce": "YENİMAHALLE",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-05T09:40:00",
-      "tamir_tarihi": "2026-12-06T11:00:00",
-      "detay": "İlkyerleşim Mahallesi 1930 sokak içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştı.Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "1930 sokak ve çevresi"
-    },
     {
       "id": "fa8127b422e3ef3c",
       "ilce": "YENİMAHALLE",
@@ -18,6 +9,33 @@
       "tamir_tarihi": "2026-12-06T15:00:00",
       "detay": "Emniyet mahallesi Kazım Karabekir Caddesi, Tandoğan Orduevi karşısında, kaldırım içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "Dögol Caddesi, Gazi Üniversitesi ve civarı."
+    },
+    {
+      "id": "e2794cb004738bf1",
+      "ilce": "SİNCAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-06T13:40:00",
+      "tamir_tarihi": "2026-12-06T16:00:00",
+      "detay": "Hisarlıkaya Mahallesi Kümeevleri içerisinde Ø63 lük PVC ana iletim hattındaki arıza nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Hisarlıkaya Mahallesi Tamamı"
+    },
+    {
+      "id": "7bbf3f247adc9398",
+      "ilce": "GÖLBAŞI",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-06T11:20:00",
+      "tamir_tarihi": "2026-12-06T15:00:00",
+      "detay": "Değerli Abonelerimiz, Karşıyaka Mahallesi 612. Sokak üzerindeki 150’lik içme suyu hattında yapılacak bakım ve onarım çalışması nedeniyle plansız su kesintisi yaşanmaktadır. Bu kapsamda, 06 Aralık 2026 Pazar günü 11.20 - 15.00 saatleri arasında Karşıyaka Mahallesi'nin bir kısmına su verilemeyecektir. Arızayı en kısa sürede gidermek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Göstereceğiniz anlayış ve sabır için teşekkür ederiz.",
+      "etkilenen_yerler": "Karşıyaka Mahallesi ve civarı."
+    },
+    {
+      "id": "f8c76eae9e9b736c",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-06T12:20:00",
+      "tamir_tarihi": "2026-12-06T16:00:00",
+      "detay": "İvedik OSB Mahallesi 1475 cadde içerisinde bulunan 100'lük PE borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "İvedik osb Mahallesi tamamı"
     }
   ],
   "gecmis": [
@@ -65,6 +83,15 @@
       "tamir_tarihi": "2026-12-05T19:00:00",
       "detay": "Değerli abonelerimiz, Etimesgut İlçesi, Ahimesut Mahallesi 1872 sokak Ø110 dağıtım şebeke hattında oluşan arızadan kaynaklı 14:00 ile 19:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
       "etkilenen_yerler": ": Ahimesut Mahallesi Bir Kısmı"
+    },
+    {
+      "id": "6e1abdc1f72c40f6",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-05T09:40:00",
+      "tamir_tarihi": "2026-12-06T11:00:00",
+      "detay": "İlkyerleşim Mahallesi 1930 sokak içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştı.Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "1930 sokak ve çevresi"
     },
     {
       "id": "0c732e056db60cda",
