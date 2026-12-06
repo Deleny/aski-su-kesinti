@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-06T00:34:07+03:00",
+  "guncelleme": "2026-12-06T05:40:27+03:00",
   "kesintiler": [
     {
       "id": "6e1abdc1f72c40f6",
@@ -9,6 +9,15 @@
       "tamir_tarihi": "2026-12-06T11:00:00",
       "detay": "İlkyerleşim Mahallesi 1930 sokak içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştı.Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "1930 sokak ve çevresi"
+    },
+    {
+      "id": "fa8127b422e3ef3c",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-06T01:30:00",
+      "tamir_tarihi": "2026-12-06T15:00:00",
+      "detay": "Emniyet mahallesi Kazım Karabekir Caddesi, Tandoğan Orduevi karşısında, kaldırım içerisinde bulunan 100'lük çelik borudaki arıza sebebiyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Dögol Caddesi, Gazi Üniversitesi ve civarı."
     }
   ],
   "gecmis": [
