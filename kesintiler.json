@@ -1,6 +1,17 @@
 {
-  "guncelleme": "2026-12-07T04:14:20+03:00",
+  "guncelleme": "2026-12-07T12:52:57+03:00",
   "kesintiler": [
+    {
+      "id": "8d0d2acbbd696577",
+      "ilce": "ÇUBUK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-07T11:00:00",
+      "tamir_tarihi": "2026-12-07T14:00:00",
+      "detay": "Çubuk İlçesi Eseboğa Mahallesi Batubey Caddesinde anlık oluşan arıza nedeniyle plansız su kesintisi yapılmaktadır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Eseboğa Mahallesi Batubey Caddesine Bağlı Sokaklar"
+    }
+  ],
+  "gecmis": [
     {
       "id": "583691654ab2ab80",
       "ilce": "KEÇİÖREN",
@@ -18,9 +29,7 @@
       "tamir_tarihi": "2026-12-07T10:00:00",
       "detay": "Kafkas mahallesi Akbağlar sokak içerisinde başkent Elektirik tarafından q100 lük şebeke hattına verilen hasarın tamiratını yapmak için su kesintisi yapılmaktadır verdigimiz rahatsıztan dolayı özür dileriz",
       "etkilenen_yerler": "Kafkas mahallesi ve civarı"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "3df99e2d1ed28af8",
       "ilce": "KEÇİÖREN",
