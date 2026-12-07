@@ -1,6 +1,26 @@
 {
-  "guncelleme": "2026-12-06T22:08:36+03:00",
+  "guncelleme": "2026-12-07T04:14:20+03:00",
   "kesintiler": [
+    {
+      "id": "583691654ab2ab80",
+      "ilce": "KEÇİÖREN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-07T02:30:00",
+      "tamir_tarihi": "2026-12-07T10:00:00",
+      "detay": "kafkas mahhallesi akbaglar sokak içerisinde baskent elektirik tarafından q100 lük sebeke hattına verilen hasarın tamiratını yapmak için su kesintisi yapılmaktadır verdigimiz rahatsıztan dolayı özür dileriz",
+      "etkilenen_yerler": "kaskas mahhallesi ve civarı"
+    },
+    {
+      "id": "1c36f0ecf81f943a",
+      "ilce": "KEÇİÖREN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-07T02:30:00",
+      "tamir_tarihi": "2026-12-07T10:00:00",
+      "detay": "Kafkas mahallesi Akbağlar sokak içerisinde başkent Elektirik tarafından q100 lük şebeke hattına verilen hasarın tamiratını yapmak için su kesintisi yapılmaktadır verdigimiz rahatsıztan dolayı özür dileriz",
+      "etkilenen_yerler": "Kafkas mahallesi ve civarı"
+    }
+  ],
+  "gecmis": [
     {
       "id": "3df99e2d1ed28af8",
       "ilce": "KEÇİÖREN",
@@ -9,9 +29,7 @@
       "tamir_tarihi": "2026-12-06T23:55:00",
       "detay": "Gümüşdere mahallesi 1.sokakta bulunan Kara kuvvetleri lojistik Komutanlığı içerisinde Q 100 lük şebeke hattında meydana gelen arızadan dolayı tamiratını yapmak için su kesintisi yapılmaktadır verdiğimiz rahatsızlıktan dolayı özür dileriz.",
       "etkilenen_yerler": "Gümüşdere mahallesi"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "e2794cb004738bf1",
       "ilce": "SİNCAN",
