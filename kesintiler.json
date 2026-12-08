@@ -1,6 +1,53 @@
 {
-  "guncelleme": "2026-12-08T02:42:46+03:00",
+  "guncelleme": "2026-12-08T11:37:58+03:00",
   "kesintiler": [
+    {
+      "id": "d7717ddcdb99fa42",
+      "ilce": "AYAŞ",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-08T08:00:00",
+      "tamir_tarihi": "2026-12-08T15:00:00",
+      "detay": "Ayaş Gökçebağ Mahallesinde depo temizliği yapılacağından dolayı su kesintisi uygulanacaktır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Ayaş Gökçebağ Mahallesi."
+    },
+    {
+      "id": "648d64d467e42d6b",
+      "ilce": "ETİMESGUT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-08T10:50:00",
+      "tamir_tarihi": "2026-12-08T17:00:00",
+      "detay": "Değerli abonelerimiz, Şehit Ali mahallesi Köy içerisinde bulunan Ø100 dağıtım şebeke hattında oluşan arıza nedeniyle plansız su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Şehit Ali Mahallesi Bir Kısmı"
+    },
+    {
+      "id": "2e593c428fa67865",
+      "ilce": "ETİMESGUT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-08T11:35:00",
+      "tamir_tarihi": "2026-12-08T17:00:00",
+      "detay": "Değerli abonelerimiz, Etimesgut İlçesi ,Yapracık köyü yolundaki Ø140 dağıtım şebeke hattında oluşan arızadan kaynaklı 11:35 ile 17:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": ": Yapracık Köyü"
+    },
+    {
+      "id": "5c78b92c290347c7",
+      "ilce": "AYAŞ",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-08T09:00:00",
+      "tamir_tarihi": "2026-12-08T15:00:00",
+      "detay": "Ayaş Yağmurdede Ören Mahallesinde Tesisler Dairesi Başkanlığı tarafından depo temizliği yapılacağından dolayı su kesintisi uygulanacaktır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
+      "etkilenen_yerler": "Ayaş Yağmurdede Ören Mahallesi."
+    },
+    {
+      "id": "afb12bd9e3bcaf91",
+      "ilce": "AKYURT",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-08T09:05:00",
+      "tamir_tarihi": "2026-12-08T14:00:00",
+      "detay": "Akyurt Kalaba mahallesi 3 nolu ve 7 nolu sok birleşiminde içme suyu şebeke hattında oluşan arızadan dolayı su kesintisi uygulanacaktır vermiş oldugumuz rahatsızlıktan dolayı özür dileriz",
+      "etkilenen_yerler": "Akyurt kalaba mahallesi etkilenmektedir"
+    }
+  ],
+  "gecmis": [
     {
       "id": "7d6966a8a9a2c41e",
       "ilce": "AYAŞ",
@@ -10,17 +57,6 @@
       "detay": "Ayaş Akkaya Mahallesinde depo temizliği yapılacağından dolayı su kesintisi uygulanacaktır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
       "etkilenen_yerler": "Ayaş Akkaya Mahallesi."
     },
-    {
-      "id": "d7717ddcdb99fa42",
-      "ilce": "AYAŞ",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-08T08:00:00",
-      "tamir_tarihi": "2026-12-08T15:00:00",
-      "detay": "Ayaş Gökçebağ Mahallesinde depo temizliği yapılacağından dolayı su kesintisi uygulanacaktır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
-      "etkilenen_yerler": "Ayaş Gökçebağ Mahallesi."
-    }
-  ],
-  "gecmis": [
     {
       "id": "8d0d2acbbd696577",
       "ilce": "ÇUBUK",
