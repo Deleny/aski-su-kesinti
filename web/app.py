@@ -36,17 +36,26 @@ def veriyi_getir():
 
 
 def tarih_yaz(iso):
-    """'2026-11-15T12:40:00' -> '15.11.2026 12:40' (mobil uygulamadaki gibi)."""
-    if not iso:
+    """'2026-11-15T12:40:00' -> '15.11.2026 12:40' (mobil uygulamadaki gibi).
+    Saat kısmı yoksa sadece tarih yazılır; tanımadığımız bir biçim gelirse
+    sayfa çökmesin diye metni olduğu gibi gösteririz."""
+    if not iso or not isinstance(iso, str):
         return "Belirtilmemiş"
-    tarih, saat = iso.split("T")
-    yil, ay, gun = tarih.split("-")
-    return f"{gun}.{ay}.{yil} {saat[:5]}"
+    tarih, _, saat = iso.partition("T")
+    parcalar = tarih.split("-")
+    if len(parcalar) != 3:
+        return iso
+    yil, ay, gun = parcalar
+    return f"{gun}.{ay}.{yil} {saat[:5]}" if saat else f"{gun}.{ay}.{yil}"
 
 
 def dakika_sonra(iso):
-    """'2026-11-15T12:40:00' (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi."""
-    hedef = datetime.fromisoformat(iso).replace(tzinfo=TURKIYE_SAATI)
+    """'2026-11-15T12:40:00' (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi.
+    Tarih yoksa ya da okunamıyorsa None döner. Saat kısmı yoksa gece yarısı sayılır."""
+    try:
+        hedef = datetime.fromisoformat(iso).replace(tzinfo=TURKIYE_SAATI)
+    except (TypeError, ValueError):
+        return None
     return round((hedef - datetime.now(TURKIYE_SAATI)).total_seconds() / 60)
 
 
@@ -62,13 +71,21 @@ def sure_yaz(dakika):
 
 def ne_zaman_once(iso):
     """'2026-12-05T13:40:45+03:00' -> '3 saat önce' (bu tarihte saat dilimi yazıyor)."""
-    dakika = round((datetime.now(TURKIYE_SAATI) - datetime.fromisoformat(iso)).total_seconds() / 60)
+    try:
+        zaman = datetime.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return "bilinmiyor"
+    if zaman.tzinfo is None:
+        zaman = zaman.replace(tzinfo=TURKIYE_SAATI)
+    dakika = round((datetime.now(TURKIYE_SAATI) - zaman).total_seconds() / 60)
     return "az önce" if dakika < 1 else f"{sure_yaz(dakika)} önce"
 
 
 def basladi_mi(kesinti):
-    """ASKİ planlı kesintileri saatinden önce de yayınlıyor; başladı mı?"""
-    return dakika_sonra(kesinti["ariza_tarihi"]) <= 0
+    """ASKİ planlı kesintileri saatinden önce de yayınlıyor; başladı mı?
+    Başlangıç saati bilinmiyorsa kesinti listede olduğu için başlamış sayıyoruz."""
+    dakika = dakika_sonra(kesinti.get("ariza_tarihi"))
+    return dakika is None or dakika <= 0
 
 
 def zaman_durumu(kesinti):
@@ -76,9 +93,9 @@ def zaman_durumu(kesinti):
     İkinci değer True ise tahmini bitiş saati geçtiği hâlde kesinti hâlâ listede."""
     if not basladi_mi(kesinti):
         return f"{sure_yaz(dakika_sonra(kesinti['ariza_tarihi']))} sonra başlayacak", False
-    if not kesinti["tamir_tarihi"]:
+    bitis = dakika_sonra(kesinti.get("tamir_tarihi"))
+    if bitis is None:
         return "Sürüyor, bitiş saati belirtilmemiş", False
-    bitis = dakika_sonra(kesinti["tamir_tarihi"])
     if bitis > 0:
         return f"Sürüyor, tahmini bitiş {sure_yaz(bitis)} sonra", False
     return "Tahmini bitiş saati geçti", True
@@ -86,7 +103,10 @@ def zaman_durumu(kesinti):
 
 def duz_metin(metin):
     """ASKİ'nin metnindeki *, _, $ gibi işaretler Streamlit'te biçim
-    (kalın yazı, formül vb.) sanılmasın diye önlerine ters bölü koyar."""
+    (kalın yazı, formül vb.) sanılmasın diye önlerine ters bölü koyar.
+    Metin yoksa (None) boş metin döner."""
+    if not isinstance(metin, str):
+        return ""
     for isaret in "\\`*_$#[]<>~|":
         metin = metin.replace(isaret, "\\" + isaret)
     return metin
@@ -101,14 +121,17 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
         if ilce_goster:
             # h2 başlık: ekran okuyucular sayfa başlığından (h1) sonra seviye atlamasın.
             # anchor=False: başlığın yanında link ikonu çıkmasın.
-            st.header(kesinti["ilce"], anchor=False)
+            st.header(kesinti.get("ilce") or "İlçe belirtilmemiş", anchor=False)
         if gecmis:
             st.markdown(":gray-badge[Bitti]")  # biten kesintiyi süren kesintiden ayırır
 
         # Kartın asıl bilgisi: hangi mahalleler etkileniyor
         st.caption("Etkilenen yerler")
-        st.markdown(f"**{duz_metin(kesinti['etkilenen_yerler'])}**")
-        st.caption(duz_metin(kesinti["kaynak"]))
+        etkilenen = duz_metin(kesinti.get("etkilenen_yerler")) or "Belirtilmemiş"
+        st.markdown(f"**{etkilenen}**")
+        kaynak = duz_metin(kesinti.get("kaynak"))
+        if kaynak:
+            st.caption(kaynak)
 
         if not gecmis:
             metin, gecikti = zaman_durumu(kesinti)
@@ -118,12 +141,12 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
         # İki satır; sonundaki iki boşluk + \n Markdown'da satır atlatır.
         # (Sütun kullanmadık: telefonda Streamlit sütunları alt alta dizip yer kaplıyor.)
         bitis_etiketi = "Bitiş (tahmini)" if gecmis else "Tahmini tamir"
-        st.markdown(f"**Arıza:** {tarih_yaz(kesinti['ariza_tarihi'])}  \n"
-                    f"**{bitis_etiketi}:** {tarih_yaz(kesinti['tamir_tarihi'])}")
+        st.markdown(f"**Arıza:** {duz_metin(tarih_yaz(kesinti.get('ariza_tarihi')))}  \n"
+                    f"**{bitis_etiketi}:** {duz_metin(tarih_yaz(kesinti.get('tamir_tarihi')))}")
 
         # ASKİ'nin açıklaması çoğu zaman kalıp cümleler; kapalı bir kutuda duruyor
         with st.expander("Detay"):
-            st.markdown(duz_metin(kesinti["detay"]))
+            st.markdown(duz_metin(kesinti.get("detay")) or "Belirtilmemiş")
 
 
 def liste_goster(kesintiler, bos_mesaj, gecmis=False, ilce_goster=True):
@@ -182,7 +205,7 @@ def ilce_kesinti_sayisi(ad):
     """İlçe listesinde adın yanında gösterilecek güncel kesinti sayısı."""
     if ad == "Tümü":
         return len(veri["kesintiler"])
-    return len([kesinti for kesinti in veri["kesintiler"] if kesinti["ilce"] == ad])
+    return len([kesinti for kesinti in veri["kesintiler"] if kesinti.get("ilce") == ad])
 
 
 def ilce_etiketi(ad):
@@ -213,13 +236,17 @@ def ilceye_gore(liste):
     """Listeyi seçili ilçeye göre süzer."""
     if ilce == "Tümü":
         return liste
-    return [kesinti for kesinti in liste if kesinti["ilce"] == ilce]
+    return [kesinti for kesinti in liste if kesinti.get("ilce") == ilce]
 
 
 def yeniye_gore_sirala(liste):
     """En yeni kesinti en üstte. ASKİ'nin sayfadaki sırası karışık; tarihler
-    '2026-12-05T09:40:00' biçiminde olduğu için metin olarak sıralamak yeterli."""
-    return sorted(liste, key=lambda kesinti: kesinti["ariza_tarihi"], reverse=True)
+    '2026-12-05T09:40:00' biçiminde olduğu için metin olarak sıralamak yeterli.
+    Tarihi olmayan kesintiler en alta düşer."""
+    def tarih_metni(kesinti):
+        tarih = kesinti.get("ariza_tarihi")
+        return tarih if isinstance(tarih, str) else ""
+    return sorted(liste, key=tarih_metni, reverse=True)
 
 
 su_anki = yeniye_gore_sirala(ilceye_gore(veri["kesintiler"]))
