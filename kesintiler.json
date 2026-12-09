@@ -1,6 +1,17 @@
 {
-  "guncelleme": "2026-12-08T23:54:43+03:00",
+  "guncelleme": "2026-12-09T22:19:11+03:00",
   "kesintiler": [
+    {
+      "id": "a4de69c48a99ce7e",
+      "ilce": "YENİMAHALLE",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-09T19:40:00",
+      "tamir_tarihi": "2026-12-09T23:55:00",
+      "detay": "Uğur Mumcu mahallesi 1179 sokak site içindeki arızadan ötürü su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "banknot sitesi"
+    }
+  ],
+  "gecmis": [
     {
       "id": "dd997ec1ac8ea88f",
       "ilce": "AYAŞ",
@@ -9,9 +20,7 @@
       "tamir_tarihi": "2026-12-09T12:00:00",
       "detay": "Ayaş Başbereket Mahallesinde depo temizliği yapılacağından dolayı su kesintisi uygulanacaktır. Verdiğimiz rahatsızlıktan dolayı özür dileriz.",
       "etkilenen_yerler": "Ayaş Başbereket Mahallesi."
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "2e593c428fa67865",
       "ilce": "ETİMESGUT",
