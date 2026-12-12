@@ -1,6 +1,44 @@
 {
-  "guncelleme": "2026-12-09T22:19:11+03:00",
+  "guncelleme": "2026-12-12T11:47:25+03:00",
   "kesintiler": [
+    {
+      "id": "5719bd8b5f081c75",
+      "ilce": "SİNCAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-12T10:55:00",
+      "tamir_tarihi": "2026-12-12T15:00:00",
+      "detay": "Cumhuriyet Mahallesi Sanayi Caddesi içerisinde Ø160 lık PE ana iletim hattındaki arıza nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Sanayi caddesi"
+    },
+    {
+      "id": "1785135a5815c912",
+      "ilce": "GÖLBAŞI",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-12T11:30:00",
+      "tamir_tarihi": "2026-12-12T16:00:00",
+      "detay": "Değerli abonelerimiz, Kızılcaşar Mahallesi 2654 Sokak üzerinde 110’luk içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. Tek Yapı Kooperatifinin bir kısmına 12 Aralık 2026 saat- 11:30 ile 12 Aralık 2026 saat- 16:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "KIZILCAŞAR MAH VE TEKYAPI KOOP."
+    },
+    {
+      "id": "2ee846c55b18a200",
+      "ilce": "ÇUBUK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-12T11:35:00",
+      "tamir_tarihi": "2026-12-12T13:55:00",
+      "detay": "Yıldırım Beyazıt Mahallesi Alaca1 sokak ve bağlı sokaklarda Doğalgaz Firması kazı sırasında İçme Suyu hattına zarar verdiğinden dolayı su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Yıldırım Beyazıt Mah. Alaca 1 Sokak Ve Bağlı Sokaklar"
+    },
+    {
+      "id": "10fbef4b9f6eabf3",
+      "ilce": "BEYPAZARI",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-12T11:40:00",
+      "tamir_tarihi": "2026-12-12T15:00:00",
+      "detay": "Değerli abonelerimiz, Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokakta 110 Luk Polietilen boruda oluşan arıza nedeni ile 10:40 ile 15:00saatleri arasında plansız su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokak Ve CİVARI"
+    }
+  ],
+  "gecmis": [
     {
       "id": "a4de69c48a99ce7e",
       "ilce": "YENİMAHALLE",
@@ -9,9 +47,7 @@
       "tamir_tarihi": "2026-12-09T23:55:00",
       "detay": "Uğur Mumcu mahallesi 1179 sokak site içindeki arızadan ötürü su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
       "etkilenen_yerler": "banknot sitesi"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "dd997ec1ac8ea88f",
       "ilce": "AYAŞ",
