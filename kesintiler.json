@@ -1,23 +1,25 @@
 {
-  "guncelleme": "2026-12-12T11:47:25+03:00",
+  "guncelleme": "2026-12-13T16:48:47+03:00",
   "kesintiler": [
     {
-      "id": "5719bd8b5f081c75",
-      "ilce": "SİNCAN",
+      "id": "78d0e4b1ebc5f3b9",
+      "ilce": "YENİMAHALLE",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-12T10:55:00",
-      "tamir_tarihi": "2026-12-12T15:00:00",
-      "detay": "Cumhuriyet Mahallesi Sanayi Caddesi içerisinde Ø160 lık PE ana iletim hattındaki arıza nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "Sanayi caddesi"
-    },
+      "ariza_tarihi": "2026-12-13T13:55:00",
+      "tamir_tarihi": "2026-12-13T19:00:00",
+      "detay": "Yakacık Mahalesi 3574 sokak içinde 90 lık boruda arıza meydana gelmiş bu sebepten ötürü su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Yakacık Mahallesi Bağlar mevki 3574 sokak ve civarı"
+    }
+  ],
+  "gecmis": [
     {
-      "id": "1785135a5815c912",
-      "ilce": "GÖLBAŞI",
+      "id": "10fbef4b9f6eabf3",
+      "ilce": "BEYPAZARI",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-12T11:30:00",
-      "tamir_tarihi": "2026-12-12T16:00:00",
-      "detay": "Değerli abonelerimiz, Kızılcaşar Mahallesi 2654 Sokak üzerinde 110’luk içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. Tek Yapı Kooperatifinin bir kısmına 12 Aralık 2026 saat- 11:30 ile 12 Aralık 2026 saat- 16:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "KIZILCAŞAR MAH VE TEKYAPI KOOP."
+      "ariza_tarihi": "2026-12-12T11:40:00",
+      "tamir_tarihi": "2026-12-12T15:00:00",
+      "detay": "Değerli abonelerimiz, Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokakta 110 Luk Polietilen boruda oluşan arıza nedeni ile 10:40 ile 15:00saatleri arasında plansız su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokak Ve CİVARI"
     },
     {
       "id": "2ee846c55b18a200",
@@ -29,16 +31,23 @@
       "etkilenen_yerler": "Yıldırım Beyazıt Mah. Alaca 1 Sokak Ve Bağlı Sokaklar"
     },
     {
-      "id": "10fbef4b9f6eabf3",
-      "ilce": "BEYPAZARI",
+      "id": "1785135a5815c912",
+      "ilce": "GÖLBAŞI",
       "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2026-12-12T11:40:00",
+      "ariza_tarihi": "2026-12-12T11:30:00",
+      "tamir_tarihi": "2026-12-12T16:00:00",
+      "detay": "Değerli abonelerimiz, Kızılcaşar Mahallesi 2654 Sokak üzerinde 110’luk içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. Tek Yapı Kooperatifinin bir kısmına 12 Aralık 2026 saat- 11:30 ile 12 Aralık 2026 saat- 16:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "KIZILCAŞAR MAH VE TEKYAPI KOOP."
+    },
+    {
+      "id": "5719bd8b5f081c75",
+      "ilce": "SİNCAN",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-12T10:55:00",
       "tamir_tarihi": "2026-12-12T15:00:00",
-      "detay": "Değerli abonelerimiz, Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokakta 110 Luk Polietilen boruda oluşan arıza nedeni ile 10:40 ile 15:00saatleri arasında plansız su kesintisi yapılacaktır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Beypazarı İlçesi Ayvaşık mahallesi Boztepe Villa Evleri Sokak Ve CİVARI"
-    }
-  ],
-  "gecmis": [
+      "detay": "Cumhuriyet Mahallesi Sanayi Caddesi içerisinde Ø160 lık PE ana iletim hattındaki arıza nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Sanayi caddesi"
+    },
     {
       "id": "a4de69c48a99ce7e",
       "ilce": "YENİMAHALLE",
