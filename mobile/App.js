@@ -45,11 +45,16 @@ const ILCELER = [
 // "2026-11-15T12:40:00" -> "15.11.2026 12:40"
 // Bilerek Date kullanmıyoruz: saatler zaten Türkiye saati, telefonun
 // saat dilimine göre kaymasın diye metni parçalayıp yeniden diziyoruz.
+// Saat kısmı yoksa ("2026-11-15") sadece tarih yazılır; tanımadığımız bir
+// biçim gelirse uygulama çökmesin diye metni olduğu gibi gösteririz.
 function tarihYaz(iso) {
-  if (!iso) return 'Belirtilmemiş';
-  const [tarih, saat] = iso.split('T');
-  const [yil, ay, gun] = tarih.split('-');
-  return `${gun}.${ay}.${yil} ${saat.slice(0, 5)}`;
+  if (!iso || typeof iso !== 'string') return 'Belirtilmemiş';
+  const [tarih, saat = ''] = iso.split('T');
+  const parcalar = tarih.split('-');
+  if (parcalar.length !== 3) return iso;
+  const [yil, ay, gun] = parcalar;
+  const saatMetni = saat.slice(0, 5);
+  return saatMetni ? `${gun}.${ay}.${yil} ${saatMetni}` : `${gun}.${ay}.${yil}`;
 }
 
 // Türkiye saati UTC+3 (yaz saati uygulaması yok). JSON'daki kesinti saatlerinde
@@ -57,8 +62,12 @@ function tarihYaz(iso) {
 const TURKIYE_FARKI_MS = 3 * 60 * 60 * 1000;
 
 // "2026-11-15T12:40:00" (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi sayı.
+// Tarih yoksa ya da okunamıyorsa null döner. Saat kısmı yoksa gece yarısı sayılır.
 function dakikaSonra(iso) {
-  const zaman = Date.parse(iso + 'Z') - TURKIYE_FARKI_MS;
+  if (!iso || typeof iso !== 'string') return null;
+  const tamIso = iso.includes('T') ? iso : `${iso}T00:00:00`;
+  const zaman = Date.parse(tamIso + 'Z') - TURKIYE_FARKI_MS;
+  if (Number.isNaN(zaman)) return null;
   return Math.round((zaman - Date.now()) / 60000);
 }
 
@@ -76,12 +85,15 @@ function sureYaz(dakika) {
 // "2026-12-05T13:40:45+03:00" -> "3 saat önce" (bu tarihte saat dilimi yazıyor)
 function neZamanOnce(iso) {
   const dakika = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (Number.isNaN(dakika)) return 'bilinmiyor';
   return dakika < 1 ? 'az önce' : `${sureYaz(dakika)} önce`;
 }
 
 // Kesinti başladı mı? (ASKİ planlı kesintileri saatinden önce de yayınlıyor)
+// Başlangıç saati bilinmiyorsa kesinti listede olduğu için başlamış sayıyoruz.
 function basladiMi(kesinti) {
-  return dakikaSonra(kesinti.ariza_tarihi) <= 0;
+  const dakika = dakikaSonra(kesinti.ariza_tarihi);
+  return dakika === null || dakika <= 0;
 }
 
 // Süren ya da planlanan bir kesintinin şu anki durumu, tek cümle.
@@ -90,10 +102,10 @@ function zamanDurumu(kesinti) {
   if (!basladiMi(kesinti)) {
     return { metin: `${sureYaz(dakikaSonra(kesinti.ariza_tarihi))} sonra başlayacak`, gecikti: false };
   }
-  if (!kesinti.tamir_tarihi) {
+  const bitis = dakikaSonra(kesinti.tamir_tarihi);
+  if (bitis === null) {
     return { metin: 'Sürüyor, bitiş saati belirtilmemiş', gecikti: false };
   }
-  const bitis = dakikaSonra(kesinti.tamir_tarihi);
   if (bitis > 0) {
     return { metin: `Sürüyor, tahmini bitiş ${sureYaz(bitis)} sonra`, gecikti: false };
   }
@@ -102,8 +114,10 @@ function zamanDurumu(kesinti) {
 
 // En yeni kesinti en üstte. ASKİ'nin sayfadaki sırası karışık olduğu için kendimiz
 // sıralıyoruz; tarihler "2026-12-05T09:40:00" biçiminde, metin olarak sıralamak yeterli.
+// Tarihi olmayan kesintiler en alta düşer.
 function yeniyeGoreSirala(liste) {
-  return [...liste].sort((a, b) => b.ariza_tarihi.localeCompare(a.ariza_tarihi));
+  const tarihMetni = (kesinti) => (typeof kesinti.ariza_tarihi === 'string' ? kesinti.ariza_tarihi : '');
+  return [...(liste || [])].sort((a, b) => tarihMetni(b).localeCompare(tarihMetni(a)));
 }
 
 // Detay metni bundan uzunsa ilk 2 satırı gösterip gerisini katlıyoruz
@@ -118,7 +132,8 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
   const [detayAcik, setDetayAcik] = useState(false);
   const durum = gecmis ? null : zamanDurumu(kesinti);
   const ustSatirVar = ilceGoster || yeni || gecmis;
-  const detayUzun = kesinti.detay.length > DETAY_KISA_SINIR;
+  const detay = typeof kesinti.detay === 'string' ? kesinti.detay : '';
+  const detayUzun = detay.length > DETAY_KISA_SINIR;
   return (
     <View style={styles.kart}>
       {ustSatirVar && (
@@ -153,7 +168,7 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
       {/* ASKİ'nin açıklaması çoğu zaman kalıp cümleler; uzunsa katlı başlıyor */}
       <Text style={styles.etiket}>Detay</Text>
       <Text style={styles.metin} numberOfLines={detayUzun && !detayAcik ? 2 : undefined}>
-        {kesinti.detay}
+        {detay || 'Belirtilmemiş'}
       </Text>
       {detayUzun && (
         <Pressable
