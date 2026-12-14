@@ -133,8 +133,16 @@ def kesintileri_ayikla(html):
     if sayfa.select_one("#LblMenuBaslik") is None:
         raise ValueError("sayfa başlığı (#LblMenuBaslik) bulunamadı")
 
-    # Her kesinti <ul class="history"> içindeki bir <li> kartıdır
-    kartlar = sayfa.select("ul.history > li")
+    # Kesinti yokken ASKİ, <div id="PnlArizaYok"> içinde "Kesinti Bulunamadı"
+    # yazan tek bir boş kart gösteriyor. Bu kart bir kesinti değil; onu sayfadan
+    # çıkarıyoruz ki aşağıda okunamayan kart sanılıp hata verilmesin.
+    for bos_kart_paneli in sayfa.select("#PnlArizaYok"):
+        bos_kart_paneli.decompose()
+
+    # Her kesinti <ul class="history"> içindeki bir <li> kartıdır.
+    # Panelin adı ileride değişirse diye "Kesinti Bulunamadı" kartını da atla.
+    kartlar = [kart for kart in sayfa.select("ul.history > li")
+               if not bos_kart_mi(kart)]
 
     if not kartlar:
         # Kart bulamadık ama sayfada "Arıza Tarihi" yazıyorsa kesinti var
@@ -169,6 +177,13 @@ def kesintileri_ayikla(html):
         raise ValueError(f"{len(kartlar)} kartın hiçbiri okunamadı; "
                          f"ilk hata: {hatali_kartlar[0]}")
     return kesintiler
+
+
+def bos_kart_mi(kart):
+    """Kart, kesinti olmadığında gösterilen "Kesinti Bulunamadı" kartı mı?"""
+    basliklar = kart.select("h4 strong")
+    return (len(basliklar) == 1
+            and bosluk_temizle(basliklar[0].get_text()) == "Kesinti Bulunamadı")
 
 
 def karti_oku(kart):

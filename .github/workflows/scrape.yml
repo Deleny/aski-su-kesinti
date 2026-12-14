@@ -35,6 +35,9 @@ jobs:
       - name: Gereksinimleri yükle
         run: pip install -r requirements.txt
 
+      - name: Testleri çalıştır
+        run: python -m unittest discover tests
+
       - name: Scraper'ı çalıştır
         run: python scraper.py
 
