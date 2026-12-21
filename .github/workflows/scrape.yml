@@ -7,6 +7,7 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch: # Actions sekmesinden elle çalıştırabilmek için
   push: # scraper ya da bu dosya değişince hemen dene
+    branches: [main] # deneme dalları veriyi güncellemesin
     paths:
       - scraper.py
       - .github/workflows/scrape.yml
@@ -22,7 +23,16 @@ concurrency:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    # ASKİ sitesi Türkiye dışından cevap vermiyor. Türkiye'deki bir bilgisayara
+    # self-hosted runner kurulursa repo değişkeni SCRAPE_RUNNER=self-hosted
+    # yapılır; değişken yoksa GitHub'ın kendi sunucusu kullanılır.
+    runs-on: ${{ vars.SCRAPE_RUNNER || 'ubuntu-latest' }}
+    defaults:
+      run:
+        shell: bash # Windows'taki runner'da da aynı komutlar çalışsın
+    env:
+      # İsteğe bağlı: Türkiye'deki bir proxy'nin adresi (secret). Yoksa boş kalır.
+      ASKI_PROXY: ${{ secrets.ASKI_PROXY }}
     steps:
       - name: Repoyu indir
         uses: actions/checkout@v7
