@@ -6,8 +6,10 @@ dosyasında tutar. Liste değişmediyse dosyalara hiç dokunmaz.
 
 import hashlib
 import json
+import os
 import sqlite3
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -15,7 +17,16 @@ import requests
 from bs4 import BeautifulSoup
 
 ADRES = "https://www.aski.gov.tr/tr/Kesinti.aspx"
-ZAMAN_ASIMI = 30  # saniye; site cevap vermezse sonsuza kadar beklemeyelim
+# (bağlanma, okuma) süresi, saniye; site cevap vermezse sonsuza kadar beklemeyelim
+ZAMAN_ASIMI = (20, 30)
+DENEME_SAYISI = 3  # bağlantı kurulamazsa kaç kez denensin
+DENEMELER_ARASI = 10  # saniye
+
+# ASKİ sitesi Türkiye dışından gelen bağlantılara cevap vermiyor; GitHub'ın
+# kendi sunucuları da yurt dışında. Türkiye'de bir proxy varsa adresi
+# ASKI_PROXY ortam değişkeniyle (workflow'da aynı adlı secret) verilir,
+# örnek: http://kullanici:sifre@1.2.3.4:8080. Boşsa doğrudan bağlanılır.
+VEKIL = os.environ.get("ASKI_PROXY") or None
 BASLIKLAR = {
     # Bazı siteler tarayıcı gibi görünmeyen istekleri reddeder
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -90,8 +101,22 @@ def kimlik_uret(ilce, ariza_tarihi, detay):
 
 
 def sayfayi_indir():
-    """ASKİ sayfasının HTML'ini döndürür. Sorun olursa requests hata fırlatır."""
-    yanit = requests.get(ADRES, headers=BASLIKLAR, timeout=ZAMAN_ASIMI)
+    """ASKİ sayfasının HTML'ini döndürür. Sorun olursa requests hata fırlatır.
+
+    Bağlantı kurulamazsa ya da zaman aşımı olursa birkaç kez yeniden dener.
+    """
+    vekiller = {"http": VEKIL, "https": VEKIL} if VEKIL else None
+    for deneme in range(1, DENEME_SAYISI + 1):
+        try:
+            yanit = requests.get(ADRES, headers=BASLIKLAR, timeout=ZAMAN_ASIMI,
+                                 proxies=vekiller)
+            break
+        except (requests.ConnectionError, requests.Timeout) as hata:
+            if deneme == DENEME_SAYISI:
+                raise
+            print(f"{deneme}. deneme başarısız ({type(hata).__name__}), "
+                  f"{DENEMELER_ARASI} sn sonra tekrar denenecek.")
+            time.sleep(DENEMELER_ARASI)
     yanit.raise_for_status()  # 404, 500 gibi cevaplarda hata fırlatır
     yanit.encoding = "utf-8"  # Türkçe karakterler bozulmasın
     return yanit.text
@@ -306,6 +331,11 @@ def main():
         html = sayfayi_indir()
     except requests.RequestException as hata:
         print(f"HATA: ASKİ sayfası indirilemedi: {hata}")
+        if isinstance(hata, (requests.ConnectionError, requests.Timeout)) and not VEKIL:
+            print("::error::ASKİ sitesine bağlanılamadı. Site Türkiye dışından "
+                  "gelen bağlantılara cevap vermiyor; GitHub'ın sunucuları da "
+                  "yurt dışında. README'deki \"Türkiye dışından erişim\" "
+                  "bölümüne bakın.")
         sys.exit(1)
 
     # 2) Kesintileri ayıkla
