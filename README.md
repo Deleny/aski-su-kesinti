@@ -89,6 +89,13 @@ git pull --rebase
 
 Yoksa push "rejected" hatasıyla reddedilir.
 
+## Türkiye dışından erişim
+
+14 Aralık 2026'dan beri ASKİ sitesi Türkiye dışından gelen bağlantılara cevap vermiyor. GitHub'ın kendi sunucuları (`ubuntu-latest`) yurt dışında olduğu için scraper "Connection to www.aski.gov.tr timed out" hatasıyla düşüyor. Çözüm, isteği Türkiye'den göndermek. İki yol var, ikisi de kod değiştirmeden ayarlanır:
+
+1. **Kendi bilgisayarında runner (ücretsiz).** Türkiye'deki bir bilgisayara GitHub runner kur: repo → Settings → Actions → Runners → New self-hosted runner, oradaki komutları çalıştır. Sonra Settings → Secrets and variables → Actions → Variables sekmesinde `SCRAPE_RUNNER` adında, değeri `self-hosted` olan bir değişken ekle. Bilgisayar kapalıyken çalışmalar kuyrukta bekler.
+2. **Türkiye'de bir proxy (genelde ücretli).** Proxy adresini Settings → Secrets and variables → Actions → Secrets sekmesinde `ASKI_PROXY` adıyla ekle (örnek: `http://kullanici:sifre@1.2.3.4:8080`). Workflow GitHub'ın sunucusunda çalışmaya devam eder, istek proxy üzerinden gider.
+
 ## Bilinen sınırlar
 
 - **Veri gecikmeli.** Hedef 15-20 dakikalık gecikme. Ama GitHub zamanlanmış çalışmaları yoğunlukta geciktirip atlayabiliyor: workflow genelde 7 saatte bir çalışıyor; cron dakikalarını kalabalık olmayan dakikalara kaydırmak da düzeltmedi. Üstüne raw.githubusercontent.com dosyayı yaklaşık 5 dakika, web sayfası da 5 dakika önbellekte tutuyor.
