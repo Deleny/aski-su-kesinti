@@ -136,6 +136,11 @@ def kesintileri_ayikla(html):
     # Her kesinti <ul class="history"> içindeki bir <li> kartıdır
     kartlar = sayfa.select("ul.history > li")
 
+    # Hiç kesinti yokken ASKİ boş liste yerine "Kesinti Bulunamadı" yazan tek
+    # bir bilgi kartı koyuyor; o bir kesinti değil, listeden çıkar.
+    kartlar = [kart for kart in kartlar
+               if "Kesinti Bulunamadı" not in kart.get_text()]
+
     if not kartlar:
         # Kart bulamadık ama sayfada "Arıza Tarihi" yazıyorsa kesinti var
         # demektir; yani kartların HTML yapısı değişmiş, biz göremiyoruz.
