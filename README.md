@@ -89,6 +89,14 @@ git pull --rebase
 
 Yoksa push "rejected" hatasıyla reddedilir.
 
+## Türkiye'den çalıştırma
+
+Aralık 2026'dan beri ASKİ sitesi Türkiye dışından gelen bağlantılara cevap vermiyor. GitHub'ın kendi sunucuları yurt dışında olduğu için her çalışma "Connection to www.aski.gov.tr timed out" hatasıyla düşüyor. İki çözüm var; workflow ikisini de destekliyor, ayar yapılmazsa eskisi gibi GitHub'ın sunucusunda çalışır.
+
+**1) Türkiye'deki bir bilgisayarı runner yapmak (ücretsiz).** Repo public olduğu için **önce** Settings > Actions > General altında "Fork pull request workflows from outside collaborators" ayarını "Require approval for all external contributors" yapın. Yoksa bir fork'tan açılan PR kendi workflow'uyla bu bilgisayarda kod çalıştırabilir; dışarıdan gelen PR'ların çalışmasını onaylamayın. Sonra Repo > Settings > Actions > Runners > New self-hosted runner sayfasındaki komutlarla bilgisayara runner'ı kurun ve servis olarak çalıştırın. Bilgisayarda Git ve Python olmalı. Sonra Settings > Secrets and variables > Actions > Variables'a `RUNNER` adında, değeri `self-hosted` olan bir değişken ekleyin. Bilgisayar kapalıyken veri güncellenmez.
+
+**2) Türkiye'de bir proxy kullanmak.** Settings > Secrets and variables > Actions > Secrets'a `ASKI_PROXY` adında bir secret ekleyin, değeri `http://kullanici:sifre@sunucu:port` biçiminde olsun. Scraper ASKİ'ye bu proxy üzerinden bağlanır.
+
 ## Bilinen sınırlar
 
 - **Veri gecikmeli.** Hedef 15-20 dakikalık gecikme. Ama GitHub zamanlanmış çalışmaları yoğunlukta geciktirip atlayabiliyor: workflow genelde 7 saatte bir çalışıyor; cron dakikalarını kalabalık olmayan dakikalara kaydırmak da düzeltmedi. Üstüne raw.githubusercontent.com dosyayı yaklaşık 5 dakika, web sayfası da 5 dakika önbellekte tutuyor.
