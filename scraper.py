@@ -321,6 +321,12 @@ def main():
         html = sayfayi_indir()
     except requests.RequestException as hata:
         print(f"HATA: ASKİ sayfası indirilemedi: {hata}")
+        if isinstance(hata, requests.ConnectTimeout):
+            # Aralık 2026'dan beri ASKİ yurt dışından gelen bağlantılara cevap
+            # vermiyor; GitHub'ın sunucuları da yurt dışında.
+            print("::error::ASKİ'ye bağlanılamadı. Site Türkiye dışından gelen "
+                  "bağlantıları engelliyor olabilir: README'deki 'Türkiye'den "
+                  "çalıştırma' bölümüne bakın.")
         sys.exit(1)
 
     # 2) Kesintileri ayıkla

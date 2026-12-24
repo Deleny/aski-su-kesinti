@@ -22,7 +22,13 @@ concurrency:
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    # ASKİ yurt dışı bağlantıları engelliyor. Türkiye'deki bir bilgisayarı
+    # "self-hosted runner" olarak eklediyseniz RUNNER değişkenini "self-hosted"
+    # yapın (Settings > Secrets and variables > Actions > Variables).
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    defaults:
+      run:
+        shell: bash # Windows'taki bir runner'da da aynı komutlar çalışsın (Git Bash)
     steps:
       - name: Repoyu indir
         uses: actions/checkout@v7
@@ -40,6 +46,10 @@ jobs:
 
       - name: Scraper'ı çalıştır
         run: python scraper.py
+        env:
+          # Türkiye'de bir proxy kullanılacaksa ASKI_PROXY secret'ına adresini
+          # yazın (http://kullanici:sifre@sunucu:port). Boşsa proxy kullanılmaz.
+          HTTPS_PROXY: ${{ secrets.ASKI_PROXY }}
 
       - name: Değişiklik varsa commit edip push et
         run: |
