@@ -1,5 +1,7 @@
 """scraper.py için testler. Çalıştırmak için: python -m unittest discover tests"""
 
+import contextlib
+import io
 import sys
 import unittest
 from pathlib import Path
@@ -17,7 +19,16 @@ def ornek(ad):
     return (KLASOR / "ornekler" / ad).read_text(encoding="utf-8")
 
 
-class KesintileriAyiklaTesti(unittest.TestCase):
+class SessizTest(unittest.TestCase):
+    def setUp(self):
+        # Testlerin bastığı "::warning::" satırları Actions'ta gerçek uyarı gibi
+        # görünmesin diye ekrana yazılanları yut
+        yut = contextlib.redirect_stdout(io.StringIO())
+        yut.__enter__()
+        self.addCleanup(yut.__exit__, None, None, None)
+
+
+class KesintileriAyiklaTesti(SessizTest):
     def test_kesinti_yoksa_bos_liste(self):
         # ASKİ'nin gerçek "Kesinti Bulunamadı" sayfası hata değil, boş liste vermeli
         self.assertEqual(scraper.kesintileri_ayikla(ornek("kesinti_yok.html")), [])
@@ -44,7 +55,7 @@ class KesintileriAyiklaTesti(unittest.TestCase):
             scraper.kesintileri_ayikla(html)
 
 
-class MainTesti(unittest.TestCase):
+class MainTesti(SessizTest):
     def test_baglanti_zaman_asimi_hata_vermez(self):
         # Runner yurt dışından çıkıyorsa çalışma düşmemeli, dosyalara dokunulmamalı
         with mock.patch.object(scraper, "sayfayi_indir",
