@@ -3,6 +3,9 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
+
+import requests
 
 KLASOR = Path(__file__).parent
 sys.path.insert(0, str(KLASOR.parent))
@@ -39,6 +42,24 @@ class KesintileriAyiklaTesti(unittest.TestCase):
         html = ornek("tek_kesinti.html").replace("<p>", "<div>").replace("</p>", "</div>")
         with self.assertRaises(ValueError):
             scraper.kesintileri_ayikla(html)
+
+
+class MainTesti(unittest.TestCase):
+    def test_baglanti_zaman_asimi_hata_vermez(self):
+        # Runner yurt dışından çıkıyorsa çalışma düşmemeli, dosyalara dokunulmamalı
+        with mock.patch.object(scraper, "sayfayi_indir",
+                               side_effect=requests.ConnectTimeout("zaman aşımı")), \
+             mock.patch.object(scraper, "veritabanini_guncelle") as guncelle, \
+             mock.patch.object(scraper, "json_yaz") as yaz:
+            scraper.main()
+        guncelle.assert_not_called()
+        yaz.assert_not_called()
+
+    def test_diger_indirme_hatalari_dusurur(self):
+        with mock.patch.object(scraper, "sayfayi_indir",
+                               side_effect=requests.HTTPError("500")):
+            with self.assertRaises(SystemExit):
+                scraper.main()
 
 
 if __name__ == "__main__":

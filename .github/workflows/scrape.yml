@@ -20,6 +20,9 @@ concurrency:
   group: scrape
   cancel-in-progress: false
 
+env:
+  PYTHONUTF8: "1" # Windows'taki runner'da loglardaki Türkçe harfler bozulmasın
+
 jobs:
   scrape:
     # ASKİ yurt dışı bağlantıları engelliyor. Türkiye'deki bir bilgisayarı
