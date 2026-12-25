@@ -30,7 +30,7 @@ jobs:
     # ASKİ yurt dışı bağlantıları engelliyor. Türkiye'deki bir bilgisayarı
     # "self-hosted runner" olarak eklediyseniz RUNNER değişkenini "self-hosted"
     # yapın (Settings > Secrets and variables > Actions > Variables).
-    runs-on: kapali-bilgisayar-denemesi
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
     defaults:
       run:
         shell: bash # Windows'taki bir runner'da da aynı komutlar çalışsın (Git Bash)
