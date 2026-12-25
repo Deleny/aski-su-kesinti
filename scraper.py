@@ -319,14 +319,17 @@ def main():
     # 1) Sayfayı indir
     try:
         html = sayfayi_indir()
+    except requests.ConnectTimeout as hata:
+        # ASKİ, Aralık 2026'dan beri yurt dışından gelen bağlantılara cevap
+        # vermiyor. Runner VPN'e ya da yurt dışı hattına bağlıyken bu beklenen
+        # bir durum: hata verip mail göndertme, sonraki çalışmada yine denenir.
+        print(f"ASKİ sayfasına bağlanılamadı: {hata}")
+        print("::warning::ASKİ'ye bağlanılamadı, veri güncellenmedi. Site Türkiye "
+              "dışından gelen bağlantıları engelliyor olabilir: README'deki "
+              "'Türkiye'den çalıştırma' bölümüne bakın.")
+        return
     except requests.RequestException as hata:
         print(f"HATA: ASKİ sayfası indirilemedi: {hata}")
-        if isinstance(hata, requests.ConnectTimeout):
-            # Aralık 2026'dan beri ASKİ yurt dışından gelen bağlantılara cevap
-            # vermiyor; GitHub'ın sunucuları da yurt dışında.
-            print("::error::ASKİ'ye bağlanılamadı. Site Türkiye dışından gelen "
-                  "bağlantıları engelliyor olabilir: README'deki 'Türkiye'den "
-                  "çalıştırma' bölümüne bakın.")
         sys.exit(1)
 
     # 2) Kesintileri ayıkla
