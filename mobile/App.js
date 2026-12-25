@@ -31,6 +31,10 @@ const GORULEN_ANAHTARI = 'gorulenKesintiler';
 // En son başarıyla indirilen listenin saklandığı anahtar (internet yokken gösterilir)
 const SON_VERI_ANAHTARI = 'sonVeri';
 
+// İnternet çok yavaşsa ya da sunucu cevap vermezse indirmeyi bu kadar
+// bekledikten sonra bırakırız; uygulama "Yükleniyor..."da takılı kalmaz.
+const ISTEK_ZAMAN_ASIMI_MS = 15000;
+
 // "Tümü" ve Ankara'nın 25 ilçesi. Yazılış, scraper'ın ürettiği
 // ilçe adlarıyla (Türkçe büyük harf) birebir aynı olmalı.
 const ILCELER = [
@@ -205,10 +209,16 @@ function AnaEkran() {
   // JSON'u internetten indirir. İnternet yoksa en son indirilen listeyi gösterir;
   // o da yoksa hata durumuna geçer.
   async function veriyiGetir() {
+    // Süre dolunca isteği iptal eder; fetch hata fırlatır ve aşağıdaki
+    // catch kayıtlı listeyi gösterir.
+    const iptal = new AbortController();
+    const zamanlayici = setTimeout(() => iptal.abort(), ISTEK_ZAMAN_ASIMI_MS);
     try {
       // Sona eklenen "?t=..." her seferinde farklı olduğu için
       // telefon eski (önbellekteki) cevabı kullanmaz.
-      const yanit = await fetch(JSON_ADRESI + '?t=' + Date.now());
+      const yanit = await fetch(JSON_ADRESI + '?t=' + Date.now(), {
+        signal: iptal.signal,
+      });
       if (!yanit.ok) throw new Error('HTTP ' + yanit.status);
       const veri = await yanit.json();
       if (!Array.isArray(veri.kesintiler)) throw new Error('Beklenmeyen veri');
@@ -227,6 +237,8 @@ function AnaEkran() {
       } catch (e2) {
         setHata(true);
       }
+    } finally {
+      clearTimeout(zamanlayici);
     }
   }
 
