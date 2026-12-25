@@ -15,10 +15,12 @@ on:
 permissions:
   contents: write
 
-# Aynı anda iki çalışma olmasın; yenisi eskisinin bitmesini beklesin
+# Aynı anda tek çalışma olsun; yenisi gelince eskisi iptal edilir. Bilgisayar
+# kapalıyken runner bekleyen iş de böylece GitHub'ın 24 saat sınırına takılıp
+# hata maili göndermez: birkaç saatte bir gelen yeni çalışma onu iptal eder.
 concurrency:
   group: scrape
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   PYTHONUTF8: "1" # Windows'taki runner'da loglardaki Türkçe harfler bozulmasın
@@ -28,7 +30,7 @@ jobs:
     # ASKİ yurt dışı bağlantıları engelliyor. Türkiye'deki bir bilgisayarı
     # "self-hosted runner" olarak eklediyseniz RUNNER değişkenini "self-hosted"
     # yapın (Settings > Secrets and variables > Actions > Variables).
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    runs-on: kapali-bilgisayar-denemesi
     defaults:
       run:
         shell: bash # Windows'taki bir runner'da da aynı komutlar çalışsın (Git Bash)
