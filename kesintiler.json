@@ -1,6 +1,7 @@
 {
-  "guncelleme": "2026-12-28T20:15:11+03:00",
-  "kesintiler": [
+  "guncelleme": "2026-12-29T00:03:02+03:00",
+  "kesintiler": [],
+  "gecmis": [
     {
       "id": "70ecfedf8aface3c",
       "ilce": "ÇUBUK",
@@ -9,9 +10,7 @@
       "tamir_tarihi": "2026-12-28T20:45:00",
       "detay": "Değerli abonelerimiz Çubuk İlçesi Yavuzselim Mahallesi Şehit Uğur Kahriman Sokakta Yüklenici Firma Alt Yapı Çalışması Esnasında içme suyu dağıtım şebeke hattına verdiği hasar nedeniyle 18:00 ile 20:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "Yavuzselim Mahallesi Saray Caddesi ve Bağlı Sokaklar Abdulhamithan Caddesi ve Bağlı Sokaklar"
-    }
-  ],
-  "gecmis": [
+    },
     {
       "id": "e25a49af4cbdbeac",
       "ilce": "SİNCAN",
