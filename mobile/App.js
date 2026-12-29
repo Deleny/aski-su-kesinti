@@ -202,7 +202,7 @@ export default function App() {
 function AnaEkran() {
   const kenar = useSafeAreaInsets(); // telefonun kenar boşlukları (üst, alt...)
   const [kesintiler, setKesintiler] = useState([]); // şu an süren kesintiler
-  const [gecmis, setGecmis] = useState([]); // son 30 günde biten kesintiler
+  const [gecmis, setGecmis] = useState([]); // son 90 günde biten kesintiler
   const [sekme, setSekme] = useState('simdi'); // 'simdi' ya da 'gecmis'
   const [yeniIdler, setYeniIdler] = useState([]); // son açılıştan beri çıkanlar
   const [guncelleme, setGuncelleme] = useState(null);
@@ -342,8 +342,8 @@ function AnaEkran() {
   if (sekme === 'gecmis') {
     bosMesaj =
       secilenIlce === 'Tümü'
-        ? 'Son 30 günde biten kesinti yok'
-        : 'Bu ilçede son 30 günde biten kesinti yok';
+        ? 'Son 90 günde biten kesinti yok'
+        : 'Bu ilçede son 90 günde biten kesinti yok';
   }
 
   // Ekranın alt kısmı duruma göre değişir: yükleniyor / hata / liste

@@ -34,7 +34,7 @@ TURKIYE_SAATI = timezone(timedelta(hours=3))
 
 # Uygulamada "Geçmiş" listesinde son kaç günün biten kesintileri gösterilsin.
 # Veritabanı hepsini saklar; bu sadece JSON dosyası şişmesin diye.
-GECMIS_GUN = 30
+GECMIS_GUN = 90
 
 
 def bosluk_temizle(metin):

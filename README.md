@@ -12,7 +12,7 @@ ASKİ sayfası (www.aski.gov.tr/tr/Kesinti.aspx)
         │  GitHub Actions (zamanlanmış, hedef: 15 dakikada bir)
         ▼
    scraper.py ──► kesintiler.db    (SQLite: görülen tüm kesintiler, geçmiş)
-              ──► kesintiler.json  (şu an sayfada olanlar + son 30 günde bitenler)
+              ──► kesintiler.json  (şu an sayfada olanlar + son 90 günde bitenler)
         │
         │  liste değiştiyse bot repoya commit atar
         ▼
@@ -28,7 +28,7 @@ Sunucu yok, API yok: GitHub hem zamanlayıcı hem de dosya sunucusu görevini g�
 |---|---|
 | `scraper.py` | Sayfayı indirir, kartları okur, db ve json dosyalarını günceller. Liste değişmediyse dosyalara dokunmaz. |
 | `kesintiler.db` | Tek tablo (`kesintiler`). Sayfadan kalkan kesinti silinmez, `aktif = 0` olur. |
-| `kesintiler.json` | `{"guncelleme": "...", "kesintiler": [...], "gecmis": [...]}`. `gecmis`, veritabanındaki son 30 günün biten kesintileri. |
+| `kesintiler.json` | `{"guncelleme": "...", "kesintiler": [...], "gecmis": [...]}`. `gecmis`, veritabanındaki son 90 günün biten kesintileri. |
 | `.github/workflows/scrape.yml` | Scraper'ı çalıştırır, değişiklik varsa commit edip push eder. |
 | `mobile/App.js` | Uygulamanın tamamı: seçili ilçe için "şu an kesinti var/yok" satırı, kalan süre, "Şu an / Geçmiş" sekmeleri, "YENİ" ve "Bitti" etiketleri, katlanan detay, internet yokken son indirilen liste. JSON adresi dosyanın en üstünde. Ek paketler: `async-storage` (telefonda kayıt), `react-native-safe-area-context` (çentikli ekranlarda üst boşluk) ve `@expo/vector-icons` (ok ve tik ikonları). |
 | `web/app.py` | Web sayfası (Streamlit): mobil uygulamadakiyle aynı durum satırı, kalan süre, sekmeler ve etiketler; geçmiş 10'ar 10'ar açılır. Seçilen ilçe adres çubuğunda (`?ilce=MAMAK`) tutulur. |

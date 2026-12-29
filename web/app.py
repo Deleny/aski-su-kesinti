@@ -281,8 +281,8 @@ with sekme_gecmis:
     if "gecmis_sayisi" not in st.session_state:
         st.session_state["gecmis_sayisi"] = GECMIS_ADIM
     gorunen = biten[:st.session_state["gecmis_sayisi"]]
-    liste_goster(gorunen, "Son 30 günde biten kesinti yok." if ilce == "Tümü"
-                 else "Bu ilçede son 30 günde biten kesinti yok.",
+    liste_goster(gorunen, "Son 90 günde biten kesinti yok." if ilce == "Tümü"
+                 else "Bu ilçede son 90 günde biten kesinti yok.",
                  gecmis=True, ilce_goster=(ilce == "Tümü"))
     kalan = len(biten) - len(gorunen)
     if kalan > 0 and st.button(f"Daha fazla göster ({kalan} kesinti daha)"):
