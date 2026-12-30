@@ -6,6 +6,7 @@ dosyasında tutar. Liste değişmediyse dosyalara hiç dokunmaz.
 
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 from datetime import datetime, timedelta, timezone
@@ -58,6 +59,9 @@ ILCELER = [
     "POLATLI", "PURSAKLAR", "SİNCAN", "ŞEREFLİKOÇHİSAR", "YENİMAHALLE",
 ]
 DOGRU_YAZILIS = {turkce_harfsiz(ilce): ilce for ilce in ILCELER}
+# ASKİ Kahramankazan'ı eski adıyla "KAZAN" yazıyor; uygulamadaki listede
+# "KAHRAMANKAZAN" olduğu için bu ilçe seçilince kesinti hiç görünmüyordu.
+DOGRU_YAZILIS["KAZAN"] = "KAHRAMANKAZAN"
 
 
 def ilce_normalize(metin):
@@ -72,6 +76,18 @@ def ilce_normalize(metin):
     buyuk = metin.replace("i", "İ").replace("ı", "I").upper()
     # Listede yoksa (yeni ya da bilinmeyen bir ad) olduğu gibi bırak
     return DOGRU_YAZILIS.get(turkce_harfsiz(buyuk), buyuk)
+
+
+def yerleri_duzelt(metin):
+    """ASKİ'nin "etkilenen yerler" metnini okunur hâle getirir.
+
+    - Başta kalan "; " ya da ": " işaretlerini siler (": Ahimesut Mahallesi").
+    - Virgülleri "Etlik, Güzelyurt" biçimine getirir. ASKİ bazen
+      "Etlik,Güzelyurt" ya da "SARAY , ORHANİYE" yazıyor; virgülden sonra
+      boşluk olmayınca telefon uzun listeyi kelimenin ortasından bölüyor.
+    """
+    metin = bosluk_temizle(metin).lstrip(";: ")
+    return re.sub(r"\s*,\s*", ", ", metin)
 
 
 def tarih_cevir(metin):
@@ -133,14 +149,9 @@ def kesintileri_ayikla(html):
     if sayfa.select_one("#LblMenuBaslik") is None:
         raise ValueError("sayfa başlığı (#LblMenuBaslik) bulunamadı")
 
-    # Kesinti yokken ASKİ, <div id="PnlArizaYok"> içinde "Kesinti Bulunamadı"
-    # yazan tek bir boş kart gösteriyor. Bu kart bir kesinti değil; onu sayfadan
-    # çıkarıyoruz ki aşağıda okunamayan kart sanılıp hata verilmesin.
-    for bos_kart_paneli in sayfa.select("#PnlArizaYok"):
-        bos_kart_paneli.decompose()
-
-    # Her kesinti <ul class="history"> içindeki bir <li> kartıdır.
-    # Panelin adı ileride değişirse diye "Kesinti Bulunamadı" kartını da atla.
+    # Her kesinti <ul class="history"> içindeki bir <li> kartıdır. Kesinti yokken
+    # ASKİ burada "Kesinti Bulunamadı" yazan tek bir boş kart gösteriyor; o bir
+    # kesinti değil, okunamayan kart sanılıp hata verilmesin diye atlıyoruz.
     kartlar = [kart for kart in sayfa.select("ul.history > li")
                if not bos_kart_mi(kart)]
 
@@ -216,7 +227,7 @@ def karti_oku(kart):
         "tamir_tarihi": tarih_cevir(tamir) if tamir else None,
         "detay": detay,
         # Sayfada bu alan "; Cengizhan mahallesi..." diye başlıyor
-        "etkilenen_yerler": alanlar["Etkilenen Yerler"].lstrip("; "),
+        "etkilenen_yerler": yerleri_duzelt(alanlar["Etkilenen Yerler"]),
     }
 
 
@@ -300,8 +311,10 @@ def gecmisi_oku():
     gecmis = []
     for satir in satirlar:
         kesinti = dict(satir)
-        # Eski kayıtlarda ilçe adı hatalı yazılmış olabilir; gösterirken düzelt
+        # Eski kayıtlarda ilçe adı ve yer listesi düzeltilmeden kaydedilmiş
+        # olabilir; gösterirken düzelt
         kesinti["ilce"] = ilce_normalize(kesinti["ilce"])
+        kesinti["etkilenen_yerler"] = yerleri_duzelt(kesinti["etkilenen_yerler"])
         gecmis.append(kesinti)
     return gecmis
 

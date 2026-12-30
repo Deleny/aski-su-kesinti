@@ -36,7 +36,7 @@ const SON_VERI_ANAHTARI = 'sonVeri';
 const ISTEK_ZAMAN_ASIMI_MS = 15000;
 
 // "Tümü" ve Ankara'nın 25 ilçesi. Yazılış, scraper'ın ürettiği
-// ilçe adlarıyla (Türkçe büyük harf) birebir aynı olmalı.
+// ilçe adlarıyla (Türkçe büyük harf) birebir aynı olmalı; ekranda ilceAdi() ile yazılır.
 const ILCELER = [
   'Tümü',
   'AKYURT', 'ALTINDAĞ', 'AYAŞ', 'BALA', 'BEYPAZARI',
@@ -46,36 +46,60 @@ const ILCELER = [
   'POLATLI', 'PURSAKLAR', 'SİNCAN', 'ŞEREFLİKOÇHİSAR', 'YENİMAHALLE',
 ];
 
-// "2026-11-15T12:40:00" -> "15.11.2026 12:40"
-// Bilerek Date kullanmıyoruz: saatler zaten Türkiye saati, telefonun
-// saat dilimine göre kaymasın diye metni parçalayıp yeniden diziyoruz.
-// Saat kısmı yoksa ("2026-11-15") sadece tarih yazılır; tanımadığımız bir
-// biçim gelirse uygulama çökmesin diye metni olduğu gibi gösteririz.
-function tarihYaz(iso) {
-  if (!iso || typeof iso !== 'string') return 'Belirtilmemiş';
-  const [tarih, saat = ''] = iso.split('T');
-  const parcalar = tarih.split('-');
-  if (parcalar.length !== 3) return iso;
-  const [yil, ay, gun] = parcalar;
-  const saatMetni = saat.slice(0, 5);
-  return saatMetni ? `${gun}.${ay}.${yil} ${saatMetni}` : `${gun}.${ay}.${yil}`;
+// Ekranda gösterilecek ilçe adı: "YENİMAHALLE" -> "Yenimahalle".
+// Veride adlar büyük harfle duruyor (eşleştirme onlarla yapılıyor); sadece
+// yazarken çeviriyoruz. Türkçe İ/I harflerini toLowerCase() bilmediği için elle.
+function ilceAdi(ad) {
+  if (!ad || ad === 'Tümü') return ad;
+  const kucuk = ad.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+  const ilkHarf = { i: 'İ', ı: 'I' }[kucuk[0]] || kucuk[0].toUpperCase();
+  return ilkHarf + kucuk.slice(1);
 }
 
 // Türkiye saati UTC+3 (yaz saati uygulaması yok). JSON'daki kesinti saatlerinde
 // saat dilimi yazmıyor; telefonun saat diliminden bağımsız olsun diye farkı biz ekliyoruz.
 const TURKIYE_FARKI_MS = 3 * 60 * 60 * 1000;
 
+// Türkiye saatine göre bugünün (gun = 0), yarının (1) ya da dünün (-1) tarihi: "2026-12-30"
+function turkiyeTarihi(gun) {
+  return new Date(Date.now() + TURKIYE_FARKI_MS + gun * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+}
+
+// "2026-11-15T12:40:00" -> "15.11.2026 12:40"; bugün, yarın ya da dünse "Bugün 12:40".
+// Bilerek Date kullanmıyoruz: saatler zaten Türkiye saati, telefonun
+// saat dilimine göre kaymasın diye metni parçalayıp yeniden diziyoruz.
+// Saat kısmı yoksa ("2026-11-15") sadece tarih yazılır; tanımadığımız bir
+// biçim gelirse uygulama çökmesin diye metni olduğu gibi gösteririz.
+function tarihYaz(iso) {
+  if (!iso) return 'Belirtilmemiş';
+  const [tarih, saat = ''] = iso.split('T');
+  const parcalar = tarih.split('-');
+  if (parcalar.length !== 3) return iso;
+  const [yil, ay, gun] = parcalar;
+  const saatMetni = saat.slice(0, 5);
+  if (!saatMetni) return `${gun}.${ay}.${yil}`;
+  const yakinGun = {
+    [turkiyeTarihi(-1)]: 'Dün',
+    [turkiyeTarihi(0)]: 'Bugün',
+    [turkiyeTarihi(1)]: 'Yarın',
+  }[tarih];
+  return yakinGun ? `${yakinGun} ${saatMetni}` : `${gun}.${ay}.${yil} ${saatMetni}`;
+}
+
 // "2026-11-15T12:40:00" (Türkiye saati) şu andan kaç dakika sonra? Geçmişteyse eksi sayı.
 // Tarih yoksa ya da okunamıyorsa null döner. Saat kısmı yoksa gece yarısı sayılır.
 function dakikaSonra(iso) {
-  if (!iso || typeof iso !== 'string') return null;
+  if (!iso) return null;
   const tamIso = iso.includes('T') ? iso : `${iso}T00:00:00`;
   const zaman = Date.parse(tamIso + 'Z') - TURKIYE_FARKI_MS;
   if (Number.isNaN(zaman)) return null;
   return Math.round((zaman - Date.now()) / 60000);
 }
 
-// 45 -> "45 dk", 135 -> "2 saat 15 dk", 3000 -> "2 gün"
+// 45 -> "45 dk", 135 -> "2 saat 15 dk", 2879 -> "1 gün 23 saat"
+// (Sadece "1 gün" yazsaydık, 2 gün sonraki kesinti de "1 gün" görünürdü.)
 function sureYaz(dakika) {
   if (dakika < 60) return `${dakika} dk`;
   if (dakika < 24 * 60) {
@@ -83,7 +107,9 @@ function sureYaz(dakika) {
     const kalanDakika = dakika % 60;
     return kalanDakika ? `${saat} saat ${kalanDakika} dk` : `${saat} saat`;
   }
-  return `${Math.floor(dakika / (24 * 60))} gün`;
+  const gun = Math.floor(dakika / (24 * 60));
+  const kalanSaat = Math.floor((dakika % (24 * 60)) / 60);
+  return kalanSaat ? `${gun} gün ${kalanSaat} saat` : `${gun} gün`;
 }
 
 // "2026-12-05T13:40:45+03:00" -> "3 saat önce" (bu tarihte saat dilimi yazıyor)
@@ -120,8 +146,7 @@ function zamanDurumu(kesinti) {
 // sıralıyoruz; tarihler "2026-12-05T09:40:00" biçiminde, metin olarak sıralamak yeterli.
 // Tarihi olmayan kesintiler en alta düşer.
 function yeniyeGoreSirala(liste) {
-  const tarihMetni = (kesinti) => (typeof kesinti.ariza_tarihi === 'string' ? kesinti.ariza_tarihi : '');
-  return [...(liste || [])].sort((a, b) => tarihMetni(b).localeCompare(tarihMetni(a)));
+  return [...liste].sort((a, b) => (b.ariza_tarihi || '').localeCompare(a.ariza_tarihi || ''));
 }
 
 // Detay metni bundan uzunsa ilk 2 satırı gösterip gerisini katlıyoruz
@@ -136,13 +161,13 @@ function KesintiKarti({ kesinti, yeni, gecmis, ilceGoster }) {
   const [detayAcik, setDetayAcik] = useState(false);
   const durum = gecmis ? null : zamanDurumu(kesinti);
   const ustSatirVar = ilceGoster || yeni || gecmis;
-  const detay = typeof kesinti.detay === 'string' ? kesinti.detay : '';
+  const detay = kesinti.detay || '';
   const detayUzun = detay.length > DETAY_KISA_SINIR;
   return (
     <View style={styles.kart}>
       {ustSatirVar && (
         <View style={styles.kartUst}>
-          {ilceGoster && <Text style={styles.kartIlce}>{kesinti.ilce}</Text>}
+          {ilceGoster && <Text style={styles.kartIlce}>{ilceAdi(kesinti.ilce)}</Text>}
           {yeni && <Text style={styles.yeniEtiketi}>YENİ</Text>}
           {gecmis && <Text style={styles.bittiEtiketi}>Bitti</Text>}
         </View>
@@ -217,7 +242,7 @@ function AnaEkran() {
   function veriyiGoster(veri) {
     setKesintiler(yeniyeGoreSirala(veri.kesintiler));
     // Eski biçimdeki dosyada geçmiş olmayabilir; o zaman boş liste
-    setGecmis(yeniyeGoreSirala(Array.isArray(veri.gecmis) ? veri.gecmis : []));
+    setGecmis(yeniyeGoreSirala(veri.gecmis || []));
     setGuncelleme(veri.guncelleme);
   }
 
@@ -326,10 +351,10 @@ function AnaEkran() {
   const gosterilenler = sekme === 'simdi' ? suAnkiler : bitenler;
 
   // Sekmelerin üstündeki tek satırlık cevap: seçili ilçede şu an kesinti var mı?
-  // ("ilçesinde" dedik; "MAMAK'ta / ÇANKAYA'da" gibi ek, ilçeye göre değişirdi.)
+  // ("ilçesinde" dedik; "Mamak'ta / Çankaya'da" gibi ek, ilçeye göre değişirdi.)
   const baslamisSayisi = suAnkiler.filter(basladiMi).length;
   const planliSayisi = suAnkiler.length - baslamisSayisi;
-  const yer = secilenIlce === 'Tümü' ? 'Ankara genelinde' : `${secilenIlce} ilçesinde`;
+  const yer = secilenIlce === 'Tümü' ? 'Ankara genelinde' : `${ilceAdi(secilenIlce)} ilçesinde`;
   let durumMetni =
     baslamisSayisi > 0
       ? `${yer} şu an ${baslamisSayisi} su kesintisi var`
@@ -419,9 +444,9 @@ function AnaEkran() {
           style={styles.ilceButonu}
           onPress={() => setModalAcik(true)}
           accessibilityRole="button"
-          accessibilityLabel={`İlçe seç. Seçili: ${secilenIlce}`}
+          accessibilityLabel={`İlçe seç. Seçili: ${ilceAdi(secilenIlce)}`}
         >
-          <Text style={styles.ilceButonuYazi}>İlçe: {secilenIlce}</Text>
+          <Text style={styles.ilceButonuYazi}>İlçe: {ilceAdi(secilenIlce)}</Text>
           <Ionicons name="chevron-down" size={20} color="#5b6470" />
         </Pressable>
         <Text style={styles.guncelleme}>
@@ -502,10 +527,10 @@ function AnaEkran() {
                     onPress={() => ilceSec(item)}
                     accessibilityRole="button"
                     aria-selected={item === secilenIlce}
-                    accessibilityLabel={sayi > 0 ? `${item}, ${sayi} kesinti` : item}
+                    accessibilityLabel={sayi > 0 ? `${ilceAdi(item)}, ${sayi} kesinti` : ilceAdi(item)}
                   >
                     <Text style={item === secilenIlce ? styles.ilceSecili : styles.ilceYazi}>
-                      {item}
+                      {ilceAdi(item)}
                     </Text>
                     <View style={styles.ilceSag}>
                       {/* Hangi ilçede kesinti olduğu seçmeden görünsün */}
@@ -556,8 +581,9 @@ const styles = StyleSheet.create({
   },
   sekme: { flex: 1, paddingVertical: 8, borderRadius: 6, alignItems: 'center' },
   sekmeSecili: { backgroundColor: '#fff' },
-  sekmeYazi: { color: '#dbe8f6', fontSize: 15 },
-  sekmeYaziSecili: { color: '#0b5cab', fontSize: 15, fontWeight: 'bold' },
+  // textAlign: yazı büyütülmüş telefonda "Geçmiş (133)" iki satıra inerse de ortalı kalsın
+  sekmeYazi: { color: '#dbe8f6', fontSize: 15, textAlign: 'center' },
+  sekmeYaziSecili: { color: '#0b5cab', fontSize: 15, fontWeight: 'bold', textAlign: 'center' },
 
   // Durum satırı (başlığın hemen altı)
   durumSatiri: { paddingVertical: 12, paddingHorizontal: 16 },

@@ -104,6 +104,6 @@ Aralık 2026'dan beri ASKİ sitesi Türkiye dışından gelen bağlantılara cev
 - **Bildirim yok.** Uygulamayı açıp bakmak gerekir; açınca son açılıştan beri çıkan kesintiler "YENİ" diye işaretlenir. Gerçek push bildirimi Expo Go'da çalışmıyor; iPhone için ücretli Apple Developer üyeliği, ayrıca telefonların bildirim adreslerini tutacak internette bir veritabanı gerekir.
 - **ASKİ sayfa yapısını değiştirirse scraper güncellenmeli.** Bu durumda Actions'taki çalışmalar kırmızı olur ve dosyalar eski hâliyle kalır.
 - **Okunamayan tek bir kart atlanır.** Actions'ta uyarı olarak görünür, o kesinti uygulamada çıkmaz.
-- **İlçe adları sabit listeyle eşleşmeli.** Türkçe harfsiz yazımlar ("SEREFLIKOÇHISAR" gibi) otomatik düzeltiliyor; listede hiç olmayan bir ad gelirse o kesinti sadece "Tümü"de görünür.
+- **İlçe adları sabit listeyle eşleşmeli.** Türkçe harfsiz yazımlar ("SEREFLIKOÇHISAR" gibi) ve Kahramankazan'ın eski adı "KAZAN" otomatik düzeltiliyor; listede hiç olmayan bir ad gelirse o kesinti sadece "Tümü"de görünür.
 - **ASKİ detay metnini değiştirirse kesinti yeni sayılır.** `id`, ilçe + arıza tarihi + detay metninden üretiliyor; metin değişince eski kayıt geçmişe düşer, yenisi "YENİ" etiketiyle görünür.
 - Tarih ve saatler Türkiye saatidir.

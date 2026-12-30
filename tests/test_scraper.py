@@ -55,6 +55,20 @@ class KesintileriAyiklaTesti(SessizTest):
             scraper.kesintileri_ayikla(html)
 
 
+class MetinDuzeltmeTesti(unittest.TestCase):
+    def test_kazan_kahramankazan_olur(self):
+        # ASKİ eski adı yazıyor; uygulamadaki ilçe listesinde KAHRAMANKAZAN var
+        self.assertEqual(scraper.ilce_normalize("KAZAN"), "KAHRAMANKAZAN")
+
+    def test_yerlerdeki_virgul_ve_bastaki_isaret_duzelir(self):
+        # Örnekler ASKİ'nin gerçekten yazdığı metinlerden
+        self.assertEqual(scraper.yerleri_duzelt(": Ahimesut Mahallesi Bir Kısmı"),
+                         "Ahimesut Mahallesi Bir Kısmı")
+        self.assertEqual(scraper.yerleri_duzelt("Etlik,Güzelyurt"), "Etlik, Güzelyurt")
+        self.assertEqual(scraper.yerleri_duzelt("SARAY , ORHANİYE ,GİMAT CADDESİ"),
+                         "SARAY, ORHANİYE, GİMAT CADDESİ")
+
+
 class MainTesti(SessizTest):
     def test_baglanti_zaman_asimi_hata_vermez(self):
         # Runner yurt dışından çıkıyorsa çalışma düşmemeli, dosyalara dokunulmamalı

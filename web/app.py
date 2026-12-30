@@ -35,18 +35,34 @@ def veriyi_getir():
     return yanit.json(), datetime.now(TURKIYE_SAATI).strftime("%H:%M")
 
 
+def ilce_adi(ad):
+    """Ekranda gösterilecek ilçe adı: 'YENİMAHALLE' -> 'Yenimahalle' (mobil uygulamadaki gibi).
+    Veride adlar büyük harfle duruyor; Python'un lower() fonksiyonu Türkçe İ/I
+    harflerini bilmediği için onları elle çeviriyoruz."""
+    if not ad or ad == "Tümü":
+        return ad
+    kucuk = ad.replace("İ", "i").replace("I", "ı").lower()
+    ilk_harf = {"i": "İ", "ı": "I"}.get(kucuk[0], kucuk[0].upper())
+    return ilk_harf + kucuk[1:]
+
+
 def tarih_yaz(iso):
-    """'2026-11-15T12:40:00' -> '15.11.2026 12:40' (mobil uygulamadaki gibi).
-    Saat kısmı yoksa sadece tarih yazılır; tanımadığımız bir biçim gelirse
-    sayfa çökmesin diye metni olduğu gibi gösteririz."""
-    if not iso or not isinstance(iso, str):
+    """'2026-11-15T12:40:00' -> '15.11.2026 12:40'; bugün, yarın ya da dünse
+    'Bugün 12:40' (mobil uygulamadaki gibi). Saat kısmı yoksa sadece tarih yazılır;
+    tanımadığımız bir biçim gelirse sayfa çökmesin diye metni olduğu gibi gösteririz."""
+    if not iso:
         return "Belirtilmemiş"
     tarih, _, saat = iso.partition("T")
     parcalar = tarih.split("-")
     if len(parcalar) != 3:
         return iso
     yil, ay, gun = parcalar
-    return f"{gun}.{ay}.{yil} {saat[:5]}" if saat else f"{gun}.{ay}.{yil}"
+    if not saat:
+        return f"{gun}.{ay}.{yil}"
+    bugun = datetime.now(TURKIYE_SAATI).date()
+    yakin_gun = {str(bugun - timedelta(days=1)): "Dün", str(bugun): "Bugün",
+                 str(bugun + timedelta(days=1)): "Yarın"}.get(tarih)
+    return f"{yakin_gun} {saat[:5]}" if yakin_gun else f"{gun}.{ay}.{yil} {saat[:5]}"
 
 
 def dakika_sonra(iso):
@@ -60,13 +76,15 @@ def dakika_sonra(iso):
 
 
 def sure_yaz(dakika):
-    """45 -> '45 dk', 135 -> '2 saat 15 dk', 3000 -> '2 gün' (mobil uygulamadaki gibi)."""
+    """45 -> '45 dk', 135 -> '2 saat 15 dk', 2879 -> '1 gün 23 saat' (mobil uygulamadaki gibi)."""
     if dakika < 60:
         return f"{dakika} dk"
     if dakika < 24 * 60:
         saat, kalan_dakika = divmod(dakika, 60)
         return f"{saat} saat {kalan_dakika} dk" if kalan_dakika else f"{saat} saat"
-    return f"{dakika // (24 * 60)} gün"
+    gun, kalan = divmod(dakika, 24 * 60)
+    kalan_saat = kalan // 60
+    return f"{gun} gün {kalan_saat} saat" if kalan_saat else f"{gun} gün"
 
 
 def ne_zaman_once(iso):
@@ -103,11 +121,11 @@ def zaman_durumu(kesinti):
 
 def duz_metin(metin):
     """ASKİ'nin metnindeki *, _, $ gibi işaretler Streamlit'te biçim
-    (kalın yazı, formül vb.) sanılmasın diye önlerine ters bölü koyar.
-    Metin yoksa (None) boş metin döner."""
-    if not isinstance(metin, str):
+    (kalın yazı, formül, "1. " ile başlayan satırda numaralı liste vb.)
+    sanılmasın diye önlerine ters bölü koyar. Metin yoksa (None) boş metin döner."""
+    if not metin:
         return ""
-    for isaret in "\\`*_$#[]<>~|":
+    for isaret in "\\`*_$#[]<>~|.-+":
         metin = metin.replace(isaret, "\\" + isaret)
     return metin
 
@@ -121,7 +139,7 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
         if ilce_goster:
             # h2 başlık: ekran okuyucular sayfa başlığından (h1) sonra seviye atlamasın.
             # anchor=False: başlığın yanında link ikonu çıkmasın.
-            st.header(kesinti.get("ilce") or "İlçe belirtilmemiş", anchor=False)
+            st.header(ilce_adi(kesinti.get("ilce")) or "İlçe belirtilmemiş", anchor=False)
         if gecmis:
             st.markdown(":gray-badge[Bitti]")  # biten kesintiyi süren kesintiden ayırır
 
@@ -141,8 +159,8 @@ def kesinti_karti(kesinti, gecmis=False, ilce_goster=True):
         # İki satır; sonundaki iki boşluk + \n Markdown'da satır atlatır.
         # (Sütun kullanmadık: telefonda Streamlit sütunları alt alta dizip yer kaplıyor.)
         bitis_etiketi = "Bitiş (tahmini)" if gecmis else "Tahmini tamir"
-        st.markdown(f"**Arıza:** {duz_metin(tarih_yaz(kesinti.get('ariza_tarihi')))}  \n"
-                    f"**{bitis_etiketi}:** {duz_metin(tarih_yaz(kesinti.get('tamir_tarihi')))}")
+        st.markdown(f"**Arıza:** {tarih_yaz(kesinti.get('ariza_tarihi'))}  \n"
+                    f"**{bitis_etiketi}:** {tarih_yaz(kesinti.get('tamir_tarihi'))}")
 
         # ASKİ'nin açıklaması çoğu zaman kalıp cümleler; kapalı bir kutuda duruyor
         with st.expander("Detay"):
@@ -209,10 +227,10 @@ def ilce_kesinti_sayisi(ad):
 
 
 def ilce_etiketi(ad):
-    """'YENİMAHALLE' -> 'YENİMAHALLE (2)'; kesinti yoksa sadece ad.
+    """'YENİMAHALLE' -> 'Yenimahalle (2)'; kesinti yoksa sadece ad.
     Böylece hangi ilçede kesinti olduğu seçmeden görünür."""
     sayi = ilce_kesinti_sayisi(ad)
-    return f"{ad} ({sayi})" if sayi else ad
+    return f"{ilce_adi(ad)} ({sayi})" if sayi else ilce_adi(ad)
 
 
 sol, sag = st.columns([3, 1], vertical_alignment="bottom")
@@ -243,10 +261,7 @@ def yeniye_gore_sirala(liste):
     """En yeni kesinti en üstte. ASKİ'nin sayfadaki sırası karışık; tarihler
     '2026-12-05T09:40:00' biçiminde olduğu için metin olarak sıralamak yeterli.
     Tarihi olmayan kesintiler en alta düşer."""
-    def tarih_metni(kesinti):
-        tarih = kesinti.get("ariza_tarihi")
-        return tarih if isinstance(tarih, str) else ""
-    return sorted(liste, key=tarih_metni, reverse=True)
+    return sorted(liste, key=lambda kesinti: kesinti.get("ariza_tarihi") or "", reverse=True)
 
 
 su_anki = yeniye_gore_sirala(ilceye_gore(veri["kesintiler"]))
@@ -254,10 +269,10 @@ su_anki = yeniye_gore_sirala(ilceye_gore(veri["kesintiler"]))
 biten = yeniye_gore_sirala(ilceye_gore(veri.get("gecmis", [])))
 
 # --- Tek satırlık cevap: seçili ilçede şu an kesinti var mı? ---
-# ("ilçesinde" dedik; "MAMAK'ta / ÇANKAYA'da" gibi ek, ilçeye göre değişirdi.)
+# ("ilçesinde" dedik; "Mamak'ta / Çankaya'da" gibi ek, ilçeye göre değişirdi.)
 baslamis_sayisi = len([kesinti for kesinti in su_anki if basladi_mi(kesinti)])
 planli_sayisi = len(su_anki) - baslamis_sayisi
-yer = "Ankara genelinde" if ilce == "Tümü" else f"{ilce} ilçesinde"
+yer = "Ankara genelinde" if ilce == "Tümü" else f"{ilce_adi(ilce)} ilçesinde"
 if baslamis_sayisi > 0:
     durum_metni = f"{yer} şu an {baslamis_sayisi} su kesintisi var"
 else:
