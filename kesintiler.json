@@ -1,6 +1,25 @@
 {
-  "guncelleme": "2026-12-29T00:03:02+03:00",
-  "kesintiler": [],
+  "guncelleme": "2027-01-01T00:57:30+03:00",
+  "kesintiler": [
+    {
+      "id": "3bab93c474a9fd64",
+      "ilce": "ÇUBUK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-31T11:25:00",
+      "tamir_tarihi": "2027-01-01T23:50:00",
+      "detay": "Değerli abonelerimiz Çubuk İlçesi Esenboğa Merkez Mahallesi'nde Kanal Yatırım Daire Başkanlığı Yüklenici Firması Alt Yapı Çalışması Esnasında içme suyu ana iletim hattına verdiği hasar nedeniyle 31.12.2026 15:30 ile 01.01.2027 23:50 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Esenboğa Merkez Mahallesi Talatpaşa Bulvarı ve bağlı sokaklar, Yenice Mahallesi Talatpaşa Bulvarı'na bağlı Sokaklar"
+    },
+    {
+      "id": "21470d9f8f2ac5fc",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2027-01-01T00:10:00",
+      "tamir_tarihi": "2027-01-01T06:00:00",
+      "detay": "Değerli abonelerimiz,Mutlukent Mahallesi Pınar caddesi üzerinde 150’lik içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. 01.Ocak.2027 saat- 00:10 ile 01.Ocak.2027 saat- 06:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Mutlukent mahallesi bir kısmı"
+    }
+  ],
   "gecmis": [
     {
       "id": "70ecfedf8aface3c",
@@ -90,7 +109,7 @@
       "ariza_tarihi": "2026-12-08T11:35:00",
       "tamir_tarihi": "2026-12-08T17:00:00",
       "detay": "Değerli abonelerimiz, Etimesgut İlçesi ,Yapracık köyü yolundaki Ø140 dağıtım şebeke hattında oluşan arızadan kaynaklı 11:35 ile 17:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": ": Yapracık Köyü"
+      "etkilenen_yerler": "Yapracık Köyü"
     },
     {
       "id": "648d64d467e42d6b",
@@ -216,7 +235,7 @@
       "ariza_tarihi": "2026-12-05T16:35:00",
       "tamir_tarihi": "2026-12-05T23:00:00",
       "detay": "Değerli abonelerimiz, Mutlukent Mahallesi 2029 cadde üzerinde 100’lük içme suyu hattında yapılacak olan arıza çalışması nedeniyle su kesintisi yapılmıştır.",
-      "etkilenen_yerler": "Beyköy sitesi , 2029 cadde ve civarı"
+      "etkilenen_yerler": "Beyköy sitesi, 2029 cadde ve civarı"
     },
     {
       "id": "9fea5b6f5527c620",
@@ -252,7 +271,7 @@
       "ariza_tarihi": "2026-12-05T14:00:00",
       "tamir_tarihi": "2026-12-05T19:00:00",
       "detay": "Değerli abonelerimiz, Etimesgut İlçesi, Ahimesut Mahallesi 1872 sokak Ø110 dağıtım şebeke hattında oluşan arızadan kaynaklı 14:00 ile 19:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": ": Ahimesut Mahallesi Bir Kısmı"
+      "etkilenen_yerler": "Ahimesut Mahallesi Bir Kısmı"
     },
     {
       "id": "6e1abdc1f72c40f6",
@@ -270,7 +289,7 @@
       "ariza_tarihi": "2026-12-05T04:10:00",
       "tamir_tarihi": "2026-12-05T14:00:00",
       "detay": "Karacakaya mahallesi 2700 cad.Ençağ Saklıkent Sitesi içerisinde bulunan PE 110 boru arızası nedeniyle plansız su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "2700 Cad,Ençağ Saklıkent sitesi,Mebuskent sitesi,Mebuskent vilları ve civarı..."
+      "etkilenen_yerler": "2700 Cad, Ençağ Saklıkent sitesi, Mebuskent sitesi, Mebuskent vilları ve civarı..."
     },
     {
       "id": "0a904ae8eef97c3e",
@@ -279,7 +298,7 @@
       "ariza_tarihi": "2026-12-04T20:25:00",
       "tamir_tarihi": "2026-12-05T18:00:00",
       "detay": "Yuvaköy mahallesi 3703 sokak içerisinde bulunan Ø500 lük duktil boru arızası nedeniyle su kesintisi yapılmıştır. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
-      "etkilenen_yerler": "Karacakaya Mah..,yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmacılar CAD civarı Turgut Özal mahallesi bir kısmı , kardelen mahallesi bir kısmı"
+      "etkilenen_yerler": "Karacakaya Mah.., yuva yolu 3703 sokak ve civarı İvedik OSB 1548 sokak, 1552-1341 CAD civarı 1495 CAD Anadolu bulvarı ivendik Mah. olan kısım İvedik OSB havalandırmacılar CAD civarı Turgut Özal mahallesi bir kısmı, kardelen mahallesi bir kısmı"
     },
     {
       "id": "346c062458bd3517",
@@ -441,7 +460,7 @@
       "ariza_tarihi": "2026-12-02T10:50:00",
       "tamir_tarihi": "2026-12-02T17:00:00",
       "detay": "Değerli abonelerimiz, Etimesgut İlçesi,Yeni Bağlıca mahallesi 2321 sokakta Ø 100 dağıtım şebeke hattında oluşan arızadan kaynaklı 10:50 ile 17:00 saatleri arasında plansız su kesintisi yapılmıştır. Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": ": Yeni Bağlıca Bir Kısmı"
+      "etkilenen_yerler": "Yeni Bağlıca Bir Kısmı"
     },
     {
       "id": "92c6398a1fd2ae6e",
@@ -612,11 +631,11 @@
       "ariza_tarihi": "2026-11-29T11:20:00",
       "tamir_tarihi": "2026-11-29T15:00:00",
       "detay": "Değerli abonelerimiz Gülveren Mahallesi 113.cü Sokak üzerinde bulunan içme suyu dağıtım şebeke hattında kaynaklanan Ø 90 mm Pe 100 boru arızası nedeniyle 11:20 ile 15:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Gülveren Mahallesi ,Yeni Mezbahane civarı"
+      "etkilenen_yerler": "Gülveren Mahallesi, Yeni Mezbahane civarı"
     },
     {
       "id": "22419bff0e55da1c",
-      "ilce": "KAZAN",
+      "ilce": "KAHRAMANKAZAN",
       "kaynak": "Arıza Kaynaklı",
       "ariza_tarihi": "2026-11-28T16:15:00",
       "tamir_tarihi": "2026-11-28T22:00:00",
@@ -747,7 +766,7 @@
       "ariza_tarihi": "2026-11-25T05:00:00",
       "tamir_tarihi": "2026-11-26T09:00:00",
       "detay": "Mamak-Dikimevi Metro Hattı çalışmaları kapsamında, Fahri Korutürk Metro Durağı inşaat alanında gerçekleştirilecek içme suyu hattı deplase bağlantı çalışmaları nedeni ile planlı su kesintisi yaşanacaktır.25 Kasım 2026 Çarşamba günü saat 05.00’ten itibaren su kesintisi uygulanacaktır. Çalışmaların 25 Kasım Çarşamba günü saat 17.00’de tamamlanması, yüksek kotlu bölgelere suyun ulaşmasının ise 26 Kasım Perşembe günü saat 09.00’u bulması öngörülmektedir. Vereceğimiz rahatsızlıktan dolayı özür dileriz.",
-      "etkilenen_yerler": "Fahri Korutürk , Durali Alıç , Şahintepe , Şirintepe , Tuzluçayır , Ege , Mutlu , Kutlu , Genaral Zeki Doğan , Cengizhan , Akşemsettin , Boğaziçi , Zirvekent , Misket Mahalleleri"
+      "etkilenen_yerler": "Fahri Korutürk, Durali Alıç, Şahintepe, Şirintepe, Tuzluçayır, Ege, Mutlu, Kutlu, Genaral Zeki Doğan, Cengizhan, Akşemsettin, Boğaziçi, Zirvekent, Misket Mahalleleri"
     },
     {
       "id": "9f0b501e23e426a4",
@@ -765,7 +784,7 @@
       "ariza_tarihi": "2026-11-24T12:45:00",
       "tamir_tarihi": "2026-11-24T17:00:00",
       "detay": "Değerli abonelerimiz,Yukarı Dikmen mahallesi,Turan Güneş Bulvarı içi ,100'lük içme suyu hattı arıza çalışması nedeniyle 24 Kasım 2026 saat 12:45 ile 24 Kasım 2026 saat 17:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Yukarı Dikmen mahallesi ,Oran mahallesi bir kısmı, İlkbahar mahallesi bir kısmı,Dumlupınar mahallesi bir kısmı"
+      "etkilenen_yerler": "Yukarı Dikmen mahallesi, Oran mahallesi bir kısmı, İlkbahar mahallesi bir kısmı, Dumlupınar mahallesi bir kısmı"
     },
     {
       "id": "fa2f3ce6baa428ac",
@@ -810,7 +829,7 @@
       "ariza_tarihi": "2026-11-23T14:15:00",
       "tamir_tarihi": "2026-11-23T20:00:00",
       "detay": "serhat mahallesi Mehmet Akif Ersoy caddesi no 32 serin evler sitesi içerisindeki kanal çalışması sırasında ana iletim hattına zarar vermeleri nedeniyle sular kesildi Su arızasını en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Mehmet Akif Ersoy caddesi örnek sanayi sitesi,uzay çağı cad bir kısmı"
+      "etkilenen_yerler": "Mehmet Akif Ersoy caddesi örnek sanayi sitesi, uzay çağı cad bir kısmı"
     },
     {
       "id": "2970b80d3e749b06",
@@ -895,12 +914,12 @@
     },
     {
       "id": "bdd28edb89dd2a14",
-      "ilce": "KAZAN",
+      "ilce": "KAHRAMANKAZAN",
       "kaynak": "Arıza Kaynaklı",
       "ariza_tarihi": "2026-11-22T09:00:00",
       "tamir_tarihi": "2026-11-22T17:00:00",
       "detay": "Değerli abonelerimiz, Dağyaka mah 614 cadde üzerinde 700 lük içme suyu ana iletim hattı üzerinde Deplase bağlantı çalışması sebebi ile 22.11.2026 saat 09:00 22 .11.2026 17.00 saatleri arasında planlı su kesintisi yapılacaktır . Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmayı aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "SARAY , ORHANİYE VE DAĞYAKA MAH ÇANİÇİ CADDESİ, ATOM CADDESİ, DAĞYAKA CADDESİ 614 CAD 688 CADDE ,GİMAT CADDESİ ,115 CADDE YE. BAĞLI CADDE VE SOKAKLAR"
+      "etkilenen_yerler": "SARAY, ORHANİYE VE DAĞYAKA MAH ÇANİÇİ CADDESİ, ATOM CADDESİ, DAĞYAKA CADDESİ 614 CAD 688 CADDE, GİMAT CADDESİ, 115 CADDE YE. BAĞLI CADDE VE SOKAKLAR"
     },
     {
       "id": "01e70bf3b451879c",
@@ -945,7 +964,7 @@
       "ariza_tarihi": "2026-11-18T23:55:00",
       "tamir_tarihi": "2026-11-19T23:55:00",
       "detay": "Değerli abonelerimiz, Ankara Metropol Kent İçmesuyu Ana İsale Hattı Projesi İnşaatı Yapım İşi kapsamında yürütülen çalışmalar tamamlanmış olup, Yenimahalle ilçesi Özevler Mahallesi’nde bulunan P1 Pompa İstasyonu’nda Ø1400 mm çelik boru bağlantı imalatı gerçekleştirilecektir. Söz konusu bağlantı çalışmalarının yapılabilmesi için P1 Pompa İstasyonu’nda zorunlu su kesintisi uygulanacaktır. Yapılacak kesintiden Yenimahalle ve Keçiören ilçelerinin büyük bir bölümünün etkilenmesi öngörülmektedir. Vatandaşlarımızın günlük yaşamlarının ve eğitim faaliyetlerinin en az düzeyde etkilenmesini sağlamak amacıyla, bağlantı çalışmalarının okulların tatil dönemine denk gelecek şekilde gerçekleştirilmesi planlanmıştır. Çalışmaların tamamlanmasının ardından su arzı yeniden sağlanacaktır. Vatandaşlarımıza gösterecekleri anlayış ve sabır için teşekkür ederiz.",
-      "etkilenen_yerler": "Adnan Menderes,Aktepe.Atapark,Ayvalı,Aşağı Eğlence, Bademlik,Basınevleri,Bağlarbaşı,Hisar,Kafkas,Karakaya,Karşıyaka,Kösrelik,Emrah,Esertepe,Etlik,Güzelyurt,Güçlükaya,Kalaba,Kamil Ocak,Kanuni,Karargahtepe,Kuşcağız,Köşk,19 Mayıs,Osmangazi,Ovacık,Pınarbaşı,Sancaktepe,Tepebaşı,Ufuktepe,Uyanış,Yakacık,Yayla,Yeşiltepe,Yeşilöz,Yükseltepe,23 Nisan,Çaldıran,Çiçekli,İncirli,Şehit Kubilay,Şenlik,Şenyuva,Şevkat Mahalleleri"
+      "etkilenen_yerler": "Adnan Menderes, Aktepe.Atapark, Ayvalı, Aşağı Eğlence, Bademlik, Basınevleri, Bağlarbaşı, Hisar, Kafkas, Karakaya, Karşıyaka, Kösrelik, Emrah, Esertepe, Etlik, Güzelyurt, Güçlükaya, Kalaba, Kamil Ocak, Kanuni, Karargahtepe, Kuşcağız, Köşk, 19 Mayıs, Osmangazi, Ovacık, Pınarbaşı, Sancaktepe, Tepebaşı, Ufuktepe, Uyanış, Yakacık, Yayla, Yeşiltepe, Yeşilöz, Yükseltepe, 23 Nisan, Çaldıran, Çiçekli, İncirli, Şehit Kubilay, Şenlik, Şenyuva, Şevkat Mahalleleri"
     },
     {
       "id": "38aa11abac8940e5",
@@ -954,7 +973,7 @@
       "ariza_tarihi": "2026-11-18T23:55:00",
       "tamir_tarihi": "2026-11-19T23:55:00",
       "detay": "eğerli abonelerimiz, Ankara Metropol Kent İçmesuyu Ana İsale Hattı Projesi İnşaatı Yapım İşi kapsamında yürütülen çalışmalar tamamlanmış olup, Yenimahalle ilçesi Özevler Mahallesi’nde bulunan P1 Pompa İstasyonu’nda Ø1400 mm çelik boru bağlantı imalatı gerçekleştirilecektir. Söz konusu bağlantı çalışmalarının yapılabilmesi için P1 Pompa İstasyonu’nda zorunlu su kesintisi uygulanacaktır. Yapılacak kesintiden Yenimahalle ve Keçiören ilçelerinin büyük bir bölümünün etkilenmesi öngörülmektedir. Vatandaşlarımızın günlük yaşamlarının ve eğitim faaliyetlerinin en az düzeyde etkilenmesini sağlamak amacıyla, bağlantı çalışmalarının okulların tatil dönemine denk gelecek şekilde gerçekleştirilmesi planlanmıştır. Çalışmaların tamamlanmasının ardından su arzı yeniden sağlanacaktır. Vatandaşlarımıza gösterecekleri anlayış ve sabır için teşekkür ederiz.",
-      "etkilenen_yerler": "Anadolu,Avcılar ,Barıştepe , Burç ,Çğdemtepe ,Ergenekon ,Güventepe ,Güzelyaka ,İvedik ,Kaletepe ,Karşıyaka ,Kayalar ,Kuzey Yıldızı ,Memlik ,Pamuklar ,Serhat ,Yakacık ,Yeşilevler ,Yukarı Yahyalar ,Yunus Emre"
+      "etkilenen_yerler": "Anadolu, Avcılar, Barıştepe, Burç, Çğdemtepe, Ergenekon, Güventepe, Güzelyaka, İvedik, Kaletepe, Karşıyaka, Kayalar, Kuzey Yıldızı, Memlik, Pamuklar, Serhat, Yakacık, Yeşilevler, Yukarı Yahyalar, Yunus Emre"
     },
     {
       "id": "d76024683fb2efd5",
@@ -963,7 +982,7 @@
       "ariza_tarihi": "2026-11-18T23:55:00",
       "tamir_tarihi": "2026-11-19T23:55:00",
       "detay": "Değerli abonelerimiz, Ankara Metropol Kent İçmesuyu Ana İsale Hattı Projesi İnşaatı Yapım İşi kapsamında yürütülen çalışmalar tamamlanmış olup, Yenimahalle ilçesi Özevler Mahallesi’nde bulunan P1 Pompa İstasyonu’nda Ø1400 mm çelik boru bağlantı imalatı gerçekleştirilecektir. Söz konusu bağlantı çalışmalarının yapılabilmesi için P1 Pompa İstasyonu’nda zorunlu su kesintisi uygulanacaktır. Yapılacak kesintiden Yenimahalle ve Keçiören ilçelerinin büyük bir bölümünün etkilenmesi öngörülmektedir. Vatandaşlarımızın günlük yaşamlarının ve eğitim faaliyetlerinin en az düzeyde etkilenmesini sağlamak amacıyla, bağlantı çalışmalarının okulların tatil dönemine denk gelecek şekilde gerçekleştirilmesi planlanmıştır. Çalışmaların tamamlanmasının ardından su arzı yeniden sağlanacaktır. Vatandaşlarımıza gösterecekleri anlayış ve sabır için teşekkür ederiz.",
-      "etkilenen_yerler": "Anadolu,Avcılar ,Barıştepe , Burç ,Çiğdemtepe ,Ergenekon ,Esentepe, Güventepe ,Güzelyaka ,İvedik ,Kaletepe ,Karşıyaka ,Kayalar ,Kuzey Yıldızı ,Memlik ,Pamuklar ,Serhat ,Yakacık ,Yeşilevler ,Yukarı Yahyalar ,Özevler, Yunus Emre Mahalleleri"
+      "etkilenen_yerler": "Anadolu, Avcılar, Barıştepe, Burç, Çiğdemtepe, Ergenekon, Esentepe, Güventepe, Güzelyaka, İvedik, Kaletepe, Karşıyaka, Kayalar, Kuzey Yıldızı, Memlik, Pamuklar, Serhat, Yakacık, Yeşilevler, Yukarı Yahyalar, Özevler, Yunus Emre Mahalleleri"
     },
     {
       "id": "37d99d6fab357191",
@@ -1035,7 +1054,7 @@
       "ariza_tarihi": "2026-11-18T08:00:00",
       "tamir_tarihi": "2026-11-18T23:55:00",
       "detay": "Değerli abonelerimiz, Yenimahalle İlçesi Yuva Mahallesi’ nde İmalatı tamamlanan çelik içme suyu deplase hattının , mevcut çelik içme suyu hattına bağlantısı yapılacaktır.Bu nedenle planlı su kesintisi yaşanacaktır.Vereceğimiz rahatsızlıktan dolayı özür dileriz.",
-      "etkilenen_yerler": "Yuva Mahallesi ,Karacakaya Mahallesi Mermerciler Sanayi Sitesi ' nin tamamı ve İvedik Organize Sanayi Bölgesi ' nin bir kısmı"
+      "etkilenen_yerler": "Yuva Mahallesi, Karacakaya Mahallesi Mermerciler Sanayi Sitesi ' nin tamamı ve İvedik Organize Sanayi Bölgesi ' nin bir kısmı"
     },
     {
       "id": "d9393c5f9764bbe7",
@@ -1044,7 +1063,7 @@
       "ariza_tarihi": "2026-11-17T20:15:00",
       "tamir_tarihi": "2026-11-18T17:00:00",
       "detay": "Yakacık Mahallesindeki 200lük duktil boru deplase ( altyapı ) çalışması sebebiyle plansız su kesintisi yapılmıştır.Verdiğimiz rahatsızlıktan dolayı özür diler, Sabır ve anlayışınız için teşekkür ederiz.",
-      "etkilenen_yerler": "Yakacık mahallesi alt kotları , 3586 cadde ve civar"
+      "etkilenen_yerler": "Yakacık mahallesi alt kotları, 3586 cadde ve civar"
     },
     {
       "id": "d85a938ba6da8e14",
@@ -1188,7 +1207,7 @@
       "ariza_tarihi": "2026-11-15T18:05:00",
       "tamir_tarihi": "2026-11-15T23:30:00",
       "detay": "PLANSIZ SU KESİNTİSİ: Mamak İlçesi Bostancık Mahallesi içerisinde bulunan P 11 Pompa İstasyonda enerji kesintisinden dolayı plansız su kesintisi yapılmıştır. Verdiğimiz rahatsızlıktan dolayı özür diler. Sabır ve anlayışınız için teşekkür ederiz. Etkilenen yerler: Bostancık mahallesi, Ekin mahallesi, Başak mahallesi, Karaağaç mahallesi, Altıağaç mahallesi, Harman mahallesi, Hüseyin Gazi Mahalleleri üst kotları",
-      "etkilenen_yerler": ": Bostancık mahallesi, Ekin mahallesi, Başak mahallesi, Karaağaç mahallesi, Altıağaç mahallesi, Harman mahallesi, Hüseyin Gazi Mahalleleri üst kotları"
+      "etkilenen_yerler": "Bostancık mahallesi, Ekin mahallesi, Başak mahallesi, Karaağaç mahallesi, Altıağaç mahallesi, Harman mahallesi, Hüseyin Gazi Mahalleleri üst kotları"
     },
     {
       "id": "5d676c095a272607",
