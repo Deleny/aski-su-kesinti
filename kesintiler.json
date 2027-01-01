@@ -1,6 +1,35 @@
 {
-  "guncelleme": "2027-01-01T00:57:30+03:00",
+  "guncelleme": "2027-01-01T20:50:09+03:00",
   "kesintiler": [
+    {
+      "id": "9bcea7ea9c4fa904",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2027-01-01T17:45:00",
+      "tamir_tarihi": "2027-01-01T22:30:00",
+      "detay": "Değerli abonelerimiz, Gaziosmanpaşa mahallesi, Uğur Mumcu caddesi no:57 önü, 600'lük içme suyu hattı arıza çalışması nedeniyle, 01 Ocak 2027 saat 17:45 ile 01 Ocak 2027 saat 22:30 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Gaziosmanpaşa mahallesi, Büyükesat Mahallesi, Küçükesat Mahallesi, Kazım Özalp Mahallesi, Kırkkonaklar Mahallesi bir kısmı, Bademlidere Mahallesi bir kısmı"
+    },
+    {
+      "id": "e1dafae26a8dc80c",
+      "ilce": "ÇUBUK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2026-12-31T11:25:00",
+      "tamir_tarihi": "2027-01-02T12:00:00",
+      "detay": "Değerli abonelerimiz Çubuk İlçesi Esenboğa Merkez Mahallesi'nde Kanal Yatırım Daire Başkanlığı Yüklenici Firması Alt Yapı Çalışması Esnasında içme suyu ana iletim hattına verdiği hasar nedeniyle 31.12.2026 15:30 ile 02.01.2027 12:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
+      "etkilenen_yerler": "Esenboğa Merkez Mahallesi Talatpaşa Bulvarı ve bağlı sokaklar, Yenice Mahallesi Talatpaşa Bulvarı'na bağlı Sokaklar"
+    }
+  ],
+  "gecmis": [
+    {
+      "id": "21470d9f8f2ac5fc",
+      "ilce": "ÇANKAYA",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2027-01-01T00:10:00",
+      "tamir_tarihi": "2027-01-01T06:00:00",
+      "detay": "Değerli abonelerimiz,Mutlukent Mahallesi Pınar caddesi üzerinde 150’lik içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. 01.Ocak.2027 saat- 00:10 ile 01.Ocak.2027 saat- 06:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Mutlukent mahallesi bir kısmı"
+    },
     {
       "id": "3bab93c474a9fd64",
       "ilce": "ÇUBUK",
@@ -10,17 +39,6 @@
       "detay": "Değerli abonelerimiz Çubuk İlçesi Esenboğa Merkez Mahallesi'nde Kanal Yatırım Daire Başkanlığı Yüklenici Firması Alt Yapı Çalışması Esnasında içme suyu ana iletim hattına verdiği hasar nedeniyle 31.12.2026 15:30 ile 01.01.2027 23:50 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "Esenboğa Merkez Mahallesi Talatpaşa Bulvarı ve bağlı sokaklar, Yenice Mahallesi Talatpaşa Bulvarı'na bağlı Sokaklar"
     },
-    {
-      "id": "21470d9f8f2ac5fc",
-      "ilce": "ÇANKAYA",
-      "kaynak": "Arıza Kaynaklı",
-      "ariza_tarihi": "2027-01-01T00:10:00",
-      "tamir_tarihi": "2027-01-01T06:00:00",
-      "detay": "Değerli abonelerimiz,Mutlukent Mahallesi Pınar caddesi üzerinde 150’lik içme suyu hattında yapılacak olan arıza çalışması nedeniyle plansız su kesintisi yapılmıştır. 01.Ocak.2027 saat- 00:10 ile 01.Ocak.2027 saat- 06:00 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
-      "etkilenen_yerler": "Mutlukent mahallesi bir kısmı"
-    }
-  ],
-  "gecmis": [
     {
       "id": "70ecfedf8aface3c",
       "ilce": "ÇUBUK",
