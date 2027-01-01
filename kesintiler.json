@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2027-01-01T20:50:09+03:00",
+  "guncelleme": "2027-01-01T21:17:19+03:00",
   "kesintiler": [
     {
       "id": "9bcea7ea9c4fa904",
@@ -9,6 +9,15 @@
       "tamir_tarihi": "2027-01-01T22:30:00",
       "detay": "Değerli abonelerimiz, Gaziosmanpaşa mahallesi, Uğur Mumcu caddesi no:57 önü, 600'lük içme suyu hattı arıza çalışması nedeniyle, 01 Ocak 2027 saat 17:45 ile 01 Ocak 2027 saat 22:30 saatleri arasında su verilemeyecektir. Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve desteğiniz için teşekkür ederiz.",
       "etkilenen_yerler": "Gaziosmanpaşa mahallesi, Büyükesat Mahallesi, Küçükesat Mahallesi, Kazım Özalp Mahallesi, Kırkkonaklar Mahallesi bir kısmı, Bademlidere Mahallesi bir kısmı"
+    },
+    {
+      "id": "afb544a9ba52dd3f",
+      "ilce": "MAMAK",
+      "kaynak": "Arıza Kaynaklı",
+      "ariza_tarihi": "2027-01-01T21:15:00",
+      "tamir_tarihi": "2027-01-01T23:30:00",
+      "detay": "Değerli abonelerimiz, Karşıyaka mahallesi Atatürk caddesi içerinde Q225 lik içme suyu hattı arızası nedeniyle,01 Ocak.2026 saat-21:15 ile 01 Ocak.2027 saat-23 :30 saatleri arasında su verilemeyecektir. Etkilenen yerler: Karşıyaka mahallesi, Lalahan mahallesi, mahallelerin alt kotları Arızayı en hızlı şekilde çözebilmek amacıyla ekiplerimiz sahada çalışmalarını aralıksız sürdürmektedir. Bu süreçte göstereceğiniz anlayış ve destek için teşekkür ederiz.",
+      "etkilenen_yerler": "Karşıyaka mahallesi, Lalahan mahallesi, mahallelerin alt kotları"
     },
     {
       "id": "e1dafae26a8dc80c",
